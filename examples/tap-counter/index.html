@@ -1,0 +1,67 @@
+<!doctype html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Tap Counter</title>
+<style>
+  html, body { margin: 0; height: 100%; background: #101014; color: #f4f2ec; font-family: system-ui, sans-serif; }
+  main { height: 100%; display: grid; place-items: center; text-align: center; }
+  #count { font-size: 72px; font-weight: 700; margin: 8px 0 24px; font-variant-numeric: tabular-nums; }
+  #note { min-height: 1.5em; color: #b8b5ac; }
+  button { font: inherit; font-size: 20px; padding: 14px 32px; border-radius: 999px; border: 0; background: #c6f432; color: #101014; cursor: pointer; }
+</style>
+</head>
+<body>
+<main>
+  <div>
+    <h1>Tap Counter</h1>
+    <p id="count">0</p>
+    <button id="tap" disabled>タップ</button>
+    <p id="note" role="status"></p>
+  </div>
+</main>
+<!-- Gamseed の SDK。パスはこのまま使う。Gamseed の配信元が配るので、手元で直接開くと読めない -->
+<script src="/sdk/playfirst-bridge.js"></script>
+<script>
+  (async function () {
+    const sdk = window.Playfirst; // 手元で直接開いたときは undefined。セーブなしで遊べる
+    const tap = document.getElementById('tap');
+    const note = document.getElementById('note');
+    let en = false;
+    let count = 0;
+    const show = () => { document.getElementById('count').textContent = String(count); };
+
+    if (sdk) {
+      // 起動したら、まず init() を呼ぶ。呼ばないと Gamseed の自動チェックに通らない
+      const session = await sdk.init();
+      const locale = session && session.player && session.player.locale;
+      en = !!locale && !locale.startsWith('ja');
+      if (en) tap.textContent = 'Tap';
+      try {
+        const saved = await sdk.save.read('slot1');
+        if (saved) count = saved.json().count; // 書いたデータは json() で取り出す
+      } catch {
+        note.textContent = en ? 'Could not load your save.' : 'セーブを読み込めませんでした。';
+      }
+    }
+    show();
+    tap.disabled = false;
+
+    tap.onclick = async () => {
+      count++;
+      show();
+      if (!sdk) return;
+      if (count === 10) sdk.track.checkpoint('ten');
+      try {
+        await sdk.save.write('slot1', { count }, { label: String(count) });
+        note.textContent = '';
+      } catch {
+        // 容量がいっぱいのときなど。ゲームは止めない
+        note.textContent = en ? 'Could not save.' : 'セーブできませんでした。';
+      }
+    };
+  })();
+</script>
+</body>
+</html>

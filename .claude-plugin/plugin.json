@@ -1,0 +1,19 @@
+{
+  "name": "gamseed",
+  "description": "Publish browser games to Gamseed from Claude / Claude で作った HTML ゲームを Gamseed に載せる",
+  "version": "0.1.0",
+  "author": {
+    "name": "kousindjango",
+    "url": "https://github.com/kousindjango"
+  },
+  "homepage": "https://gamseed.store",
+  "repository": "https://github.com/kousindjango/gamseed-mcp",
+  "license": "MIT",
+  "keywords": [
+    "game",
+    "html5",
+    "mcp",
+    "gamseed"
+  ],
+  "privacyPolicyUrl": "https://gamseed.store/privacy"
+}

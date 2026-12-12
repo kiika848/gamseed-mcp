@@ -1,0 +1,12 @@
+{
+  "name": "gamseed",
+  "description": "Gamseed の公式プラグイン / Official plugin for Gamseed",
+  "owner": { "name": "kousindjango", "url": "https://github.com/kousindjango" },
+  "plugins": [
+    {
+      "name": "gamseed",
+      "source": "./",
+      "description": "Publish browser games to Gamseed from Claude / Claude で作った HTML ゲームを Gamseed に載せる"
+    }
+  ]
+}

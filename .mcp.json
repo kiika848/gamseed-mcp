@@ -1,0 +1,8 @@
+{
+  "mcpServers": {
+    "gamseed": {
+      "type": "http",
+      "url": "https://api.gamseed.store/mcp"
+    }
+  }
+}
