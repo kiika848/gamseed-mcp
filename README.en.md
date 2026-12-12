@@ -27,7 +27,7 @@ Run these inside Claude Code, in order.
 /plugin install gamseed@gamseed
 ```
 
-Then open `/mcp`, choose `gamseed`, and log in. Your browser opens; log in to Gamseed and allow the connection.
+Then open `/mcp`, choose `gamseed`, and log in. Your browser opens; log in to Gamseed, enter the code from your authenticator app if asked, and press 「許可する」 (Allow).
 
 You can also connect only the MCP server, without the plugin (run in a terminal).
 
@@ -39,7 +39,7 @@ claude mcp add --transport http gamseed https://api.gamseed.store/mcp
 
 1. In Settings, open Connectors and add a custom connector.
 2. Enter `https://api.gamseed.store/mcp` as the URL.
-3. Press Connect, log in to Gamseed, and allow the connection.
+3. Press Connect, log in to Gamseed, enter the code from your authenticator app if asked, and press 「許可する」 (Allow).
 
 ## What to ask
 

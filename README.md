@@ -27,7 +27,7 @@ Claude Code の中で、順に実行します。
 /plugin install gamseed@gamseed
 ```
 
-そのあと `/mcp` を開き、`gamseed` を選んでログインします。ブラウザが開くので、Gamseed にログインして「許可」を押します。
+そのあと `/mcp` を開き、`gamseed` を選んでログインします。ブラウザが開くので、Gamseed にログインし、認証アプリのコードを求められたら入れて、「許可する」を押します。
 
 プラグインを使わず、MCP だけをつなぐこともできます（ターミナルで実行）。
 
@@ -39,7 +39,7 @@ claude mcp add --transport http gamseed https://api.gamseed.store/mcp
 
 1. 設定の「コネクタ」で、カスタムコネクタを追加します。
 2. URL に `https://api.gamseed.store/mcp` を入れます。
-3. 「接続」を押し、Gamseed にログインして「許可」を押します。
+3. 「接続」を押し、Gamseed にログインし、認証アプリのコードを求められたら入れて、「許可する」を押します。
 
 ## 頼み方
 
