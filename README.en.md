@@ -2,7 +2,7 @@
 
 [日本語](README.md)
 
-Ask Claude to make an HTML game, put it on [Gamseed](https://gamseed.store) as a draft, and play it in your browser.
+Ask Claude to make an HTML game and publish it on [Gamseed](https://gamseed.store).
 Gamseed is a place to share game ideas in playable form.
 
 This repository contains a Claude Code plugin (the MCP connection and a skill) and an example game.
@@ -43,11 +43,13 @@ claude mcp add --transport http gamseed https://api.gamseed.store/mcp
 
 ## What to ask
 
-> Make a 30-second dodging game and put it on Gamseed as a draft.
+> Make a 30-second dodging game and publish it on Gamseed.
 
 > Upload the HTML game in this folder to Gamseed and give me a test-play link.
 
-> Stage 2 of that draft was too hard. Fix it and upload it again.
+> Stage 2 of that game was too hard. Fix it and upload it again.
+
+> Make "Tap Counter" private for now.
 
 To try it right away, ask Claude to upload the example in [examples/tap-counter](examples/tap-counter/index.html).
 
@@ -55,12 +57,13 @@ To try it right away, ask Claude to upload the example in [examples/tap-counter]
 
 | Claude can | You do this in the Gamseed studio pages |
 |---|---|
-| Create a draft game | Add images and a trailer |
-| Send text files such as HTML, CSS and JavaScript | Upload image and audio files, or Unity and Godot builds |
-| Give you a test-play link | Announce the game as coming soon, or submit it for review |
-| Fill in store text, the AI-use disclosure and the age-rating questionnaire | Change a game that is already public |
+| Create a game, upload it and publish it | Swap the build of a public game (needs a 6-digit code from your authenticator app) |
+| Upload games with images and audio, and Unity or Godot web exports (only where a shell and Node are available) | See why a build failed the automated checks |
+| Add images and a trailer | Edit the contents of a private game |
+| Fill in store text, the AI-use disclosure, the age rating and whether the game is playable by tap alone | Create a studio, or disconnect Claude |
+| Make a public game private, and publish again a game you made private (owners and admins only) | |
 
-Claude cannot publish a game on its own.
+**Once a build is finalized, it goes public as soon as it passes the automated checks.** Claude is instructed to ask you before finalizing a build, making a game private or publishing it again, but a confirmation is not guaranteed. Games stopped by Gamseed's operators cannot be published again.
 
 ## Disconnect
 
