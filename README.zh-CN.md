@@ -2,14 +2,28 @@
 
 [日本語](README.md) | [English](README.en.md) | 简体中文 | [한국어](README.ko.md) | [Español](README.es.md)
 
-只需对话，就能把用 AI 制作的浏览器游戏发布到 [Gamseed](https://gamseed.store)。
-Gamseed 是一个以可玩的形式分享游戏创意的地方。
+在 AI 聊天中**查找并游玩**浏览器游戏，也可以**制作并发布**自己的游戏。两者都包含在这一个插件里。
+[Gamseed](https://gamseed.store) 是一个以可玩的形式分享游戏创意的地方。
 
-除 Claude 之外，支持 MCP（把工具连接到 AI 应用的通用方式）的其他 LLM 应用也可以使用。本仓库包含连接设置、Claude Code 插件，以及可以改造的游戏模板。
+除 Claude 之外，支持 MCP（把工具连接到 AI 应用的通用方式）的其他 LLM 应用也可以使用。本仓库包含连接设置、Claude 插件，以及可以改造的游戏模板。
+
+## 马上开始玩
+
+无需注册或登录。把下面这一行粘贴到你使用的 AI 应用（Claude、ChatGPT、Codex、Cursor 等）中。
+
+```
+请阅读 https://gamseed.store/agent-setup/prompt.md 并按照其中的步骤操作，让我可以玩 Gamseed 上的游戏。
+```
+
+AI 会阅读[设置说明](https://gamseed.store/agent-setup/prompt.md)，并从连接开始引导你。连接后，可以这样说：
+
+> 帮我在 Gamseed 上找一款能很快玩完的游戏。
+
+能在对话中显示画面的应用可以直接游玩。如果应用不显示画面，或作品无法在对话中运行，则会返回在浏览器中游玩的链接。对话中的存档不会保留。其他应用请查看[连接方法](#连接方法)。
 
 ## 三步完成第一款游戏
 
-1. **准备**（仅第一次）：登录[开发者页面](https://gamseed.store/studio)，设置两步验证，并在那里创建你的第一个作品。需要手机验证器应用（例如 Google Authenticator）。不需要邀请码。开发者页面目前只有日语。
+1. **准备**（仅第一次）：登录[开发者页面](https://gamseed.store/studio)，同意使用条款，并在那里创建你的第一个作品。不需要邀请码。第一个作品公开之后，才会要求注册验证器应用。开发者页面目前只有日语。
 2. **连接**：把 Gamseed 添加到你使用的 AI 应用（[连接方法](#连接方法)）。
 3. **提出请求**：发送下面这句话。
 
@@ -29,52 +43,59 @@ Gamseed 是一个以可玩的形式分享游戏创意的地方。
 
 ## 连接方法
 
-在任何应用中，填写的值都相同。
+粘贴下面这一行，AI 会从连接开始引导你。
 
-| 项目 | 值 |
-|---|---|
-| 名称 | `gamseed` |
-| 类型 | 远程 MCP 服务器（Streamable HTTP） |
-| URL | `https://api.gamseed.store/mcp` |
-| 认证 | OAuth（在浏览器中登录 Gamseed） |
+```
+请阅读 https://gamseed.store/agent-setup/prompt.md 并按照其中的步骤操作，让我可以在 Gamseed 上制作并发布游戏。
+```
 
-浏览器打开后，登录 Gamseed；如果要求输入验证器应用的验证码，请输入，然后点击「許可する」（允许）。**只有在你自己发起连接时才点击允许。** 如果是别人发来的链接打开了这个页面，请直接关闭。
+如果想自己设置，请使用以下值。在任何应用中，填写的值都相同。可以只添加需要的一个，也可以两个都添加。
+
+| 项目 | 游玩 | 制作并发布 |
+|---|---|---|
+| 名称 | `gamseed-play` | `gamseed` |
+| 类型 | 远程 MCP 服务器（Streamable HTTP） | 远程 MCP 服务器（Streamable HTTP） |
+| URL | `https://api.gamseed.store/mcp/play` | `https://api.gamseed.store/mcp` |
+| 认证 | 无 | OAuth（在浏览器中登录 Gamseed） |
+
+连接 `gamseed` 时会打开浏览器。登录 Gamseed；如果要求输入验证器应用的验证码，请输入，然后点击「許可する」（允许）。**只有在你自己发起连接时才点击允许。** 如果是别人发来的链接打开了这个页面，请直接关闭。
 
 ### Claude Code
 
-在 Claude Code 中依次执行。技能、模板和上传前检查会一并安装。
+直接粘贴下面的内容，Claude 就会安装插件。游玩和制作两个连接，以及技能、模板和上传前检查会一并安装。
 
 ```
-/plugin marketplace add kiika848/gamseed-mcp
+请依次执行下面两条命令，安装 Gamseed 插件。
+claude plugin marketplace add kiika848/gamseed-mcp
+claude plugin install gamseed@gamseed
 ```
 
-```
-/plugin install gamseed@gamseed
-```
-
-然后打开 `/mcp`，选择 `gamseed` 并登录。
-
-也可以不使用插件，只连接 MCP（在终端中执行）。
-
-```
-claude mcp add --transport http gamseed https://api.gamseed.store/mcp
-```
+然后重新打开 Claude Code。如果只是游玩，这样就可以了。要制作并发布时，打开 `/mcp`，选择 `gamseed` 并登录。
 
 ### claude.ai
 
-在设置的“连接器”中添加自定义连接器，填入上面的 URL，然后点击“连接”。
+在已登录 claude.ai 的电脑浏览器中，点击你需要的链接。添加页面会自动填好名称和 URL，确认后点击“添加”。
+
+- 游玩：[Gamseed Play](https://gamseed.store/agent-setup/claude/play)
+- 制作并发布（添加后点击“连接”并登录）：[Gamseed](https://gamseed.store/agent-setup/claude/create)
+
+如果名称和 URL 是空的，请复制链接并粘贴到浏览器的地址栏中打开。如果仍然不行，请在[连接器页面](https://claude.ai/customize/connectors)选择“添加”→“添加自定义连接器”，并填写上表中的名称和 URL。
+
+Free 套餐只能添加一个自定义连接器。如果还想使用技能和模板，请在[插件页面](https://claude.ai/customize/plugins)把本仓库添加为插件市场。
 
 ### 其他 LLM 应用
 
-只要应用能够以 OAuth 方式添加远程 MCP 服务器，就可以连接。部分应用或套餐可能不支持添加。
+只要应用能够添加远程 MCP 服务器，就可以连接。部分应用或套餐可能不支持添加。
 
 1. 在应用的设置中，用上表的值添加 MCP 服务器（连接器）。各应用的菜单名称不同，如果不清楚，可以直接问那个 AI：“怎样在这个应用中添加 MCP 服务器？”
-2. 打开[开发者页面](https://gamseed.store/studio)中的「Claude との接続」（连接管理）。Claude 以外的应用也会显示在这里。
+2. 如果只是游玩，到这里就完成了。要制作并发布时，打开[开发者页面](https://gamseed.store/studio)中的「Claude との接続」（连接管理）。Claude 以外的应用也会显示在这里。
 3. 确认应用的名称和提供方，然后点击「使えるようにする」（启用）。在此之前无法使用工具。如果有不认识的应用，请取消它的连接。
 
 第 3 步是为了防止冒充你的应用修改你的作品。
 
 ## 请求示例
+
+> 在 Gamseed 上找一款三分钟左右能玩完的解谜游戏。
 
 > 做一个 30 秒就能玩完的躲避游戏，并发布到 Gamseed。
 
@@ -98,6 +119,7 @@ node skills/publish-game/scripts/check-game.mjs path/to/game
 
 | 可以请 AI 做的事 | 在 Gamseed 开发者页面中做的事 |
 |---|---|
+| 查找并游玩已公开的游戏 | 保留游玩存档（在浏览器中游玩） |
 | 创建作品，上传并发布游戏 | 替换已公开作品的构建版本（需要验证器应用的 6 位验证码） |
 | 上传包含图片和声音的游戏，以及 Unity、Godot 的 Web 导出（仅限可使用命令行和 Node 的环境） | 查看自动检查未通过的原因 |
 | 添加图片和预告片 | 修改非公开作品的内容 |

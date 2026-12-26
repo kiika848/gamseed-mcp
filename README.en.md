@@ -2,14 +2,28 @@
 
 [日本語](README.md) | English | [简体中文](README.zh-CN.md) | [한국어](README.ko.md) | [Español](README.es.md)
 
-Publish browser games you made with AI to [Gamseed](https://gamseed.store), just by chatting.
-Gamseed is a place to share game ideas as something people can play.
+**Find and play** browser games inside your AI chat, and **make and publish** your own. Both come in this one plugin.
+[Gamseed](https://gamseed.store) is a place to share game ideas as something people can play.
 
-It works with Claude and with other LLM apps that support MCP, a common way to connect tools to AI apps. This repository contains the connection settings, a Claude Code plugin, and game templates you can remix.
+It works with Claude and with other LLM apps that support MCP, a common way to connect tools to AI apps. This repository contains the connection settings, a Claude plugin, and game templates you can remix.
+
+## Play now
+
+No account or login needed. Paste this line into the AI app you use (Claude, ChatGPT, Codex, Cursor and others).
+
+```
+Fetch and follow the instructions at https://gamseed.store/agent-setup/prompt.md to set me up to play Gamseed games.
+```
+
+The AI reads the [setup instructions](https://gamseed.store/agent-setup/prompt.md) and guides you through connecting. Once connected, ask:
+
+> Find me a short game on Gamseed.
+
+Apps that can show a screen in the chat let you play right there. In other apps, or for games that cannot run inside a chat, you get a link to play in the browser. Saves are not kept in the chat. For other apps, see [how to connect](#how-to-connect).
 
 ## Your first game in 3 steps
 
-1. **Get ready** (once): log in to the [studio](https://gamseed.store/studio), set up two-factor authentication, and create your first game there. You need an authenticator app such as Google Authenticator. No invite code is needed. The studio is currently in Japanese only.
+1. **Get ready** (once): log in to the [studio](https://gamseed.store/studio), agree to the terms, and create your first game there. No invite code is needed. You are asked to set up an authenticator app after your first game goes public. The studio is currently in Japanese only.
 2. **Connect**: add Gamseed to the AI app you use ([how to connect](#how-to-connect)).
 3. **Ask**: send this message.
 
@@ -29,52 +43,59 @@ Each one is a single file, playable by tap alone, with saving and Japanese/Engli
 
 ## How to connect
 
-The values are the same in every app.
+Paste this line, and the AI guides you through connecting.
 
-| Setting | Value |
-|---|---|
-| Name | `gamseed` |
-| Type | Remote MCP server (Streamable HTTP) |
-| URL | `https://api.gamseed.store/mcp` |
-| Authentication | OAuth (log in to Gamseed in your browser) |
+```
+Fetch and follow the instructions at https://gamseed.store/agent-setup/prompt.md to set me up to make and publish a game on Gamseed.
+```
 
-When your browser opens, log in to Gamseed, enter the code from your authenticator app if asked, and press 「許可する」 (Allow). **Allow it only if you started the connection yourself.** If someone sent you a link that opened this page, close it.
+To set it up yourself, use these values. The values are the same in every app. Add the one you need, or both.
+
+| Setting | Play | Make and publish |
+|---|---|---|
+| Name | `gamseed-play` | `gamseed` |
+| Type | Remote MCP server (Streamable HTTP) | Remote MCP server (Streamable HTTP) |
+| URL | `https://api.gamseed.store/mcp/play` | `https://api.gamseed.store/mcp` |
+| Authentication | None | OAuth (log in to Gamseed in your browser) |
+
+Connecting `gamseed` opens your browser. Log in to Gamseed, enter the code from your authenticator app if asked, and press 「許可する」 (Allow). **Allow it only if you started the connection yourself.** If someone sent you a link that opened this page, close it.
 
 ### Claude Code
 
-Run these inside Claude Code, in order. The skills, templates and pre-upload check are included.
+Paste this as is, and Claude installs the plugin. You get both connections (play and make), plus the skills, templates and pre-upload check.
 
 ```
-/plugin marketplace add kiika848/gamseed-mcp
+Run these two commands in order to install the Gamseed plugin.
+claude plugin marketplace add kiika848/gamseed-mcp
+claude plugin install gamseed@gamseed
 ```
 
-```
-/plugin install gamseed@gamseed
-```
-
-Then open `/mcp`, choose `gamseed`, and log in.
-
-You can also connect only the MCP server, without the plugin (run in a terminal).
-
-```
-claude mcp add --transport http gamseed https://api.gamseed.store/mcp
-```
+Then reopen Claude Code. That is all you need to play. To make and publish, open `/mcp`, choose `gamseed`, and log in.
 
 ### claude.ai
 
-In Settings, open Connectors, add a custom connector with the URL above, and press Connect.
+In a computer browser where you are signed in to claude.ai, click the link you need. The add screen opens with the name and URL filled in. Check them and press Add.
+
+- Play: [Gamseed Play](https://gamseed.store/agent-setup/claude/play)
+- Make and publish (then press Connect and log in): [Gamseed](https://gamseed.store/agent-setup/claude/create)
+
+If the name and URL are blank, copy the link and paste it into the address bar. If that does not work either, go to [Connectors](https://claude.ai/customize/connectors), choose Add, then Add custom connector, and enter the name and URL from the table above.
+
+The Free plan allows one custom connector. To use the skills and templates too, add this repository as a marketplace on the [plugins page](https://claude.ai/customize/plugins).
 
 ### Other LLM apps
 
-Any app that can add a remote MCP server with OAuth can connect. Some apps or plans may not allow it.
+Any app that can add a remote MCP server can connect. Some apps or plans may not allow it.
 
 1. In your app's settings, add an MCP server (connector) using the values in the table above. The menu names differ between apps, so if you are unsure, ask the AI itself: "How do I add an MCP server to this app?"
-2. Open 「Claude との接続」 (Connections) in the [studio](https://gamseed.store/studio). Apps other than Claude are listed there too.
+2. To play, you are done. To make and publish, open 「Claude との接続」 (Connections) in the [studio](https://gamseed.store/studio). Apps other than Claude are listed there too.
 3. Check the app's name and publisher, then press 「使えるようにする」 (Enable). The tools do not work until you do. If you do not recognize an app, remove it.
 
 Step 3 stops an app that pretends to act for you from changing your games.
 
 ## What to ask
+
+> Find me a puzzle on Gamseed that takes about three minutes.
 
 > Make a 30-second dodging game and publish it on Gamseed.
 
@@ -98,6 +119,7 @@ node skills/publish-game/scripts/check-game.mjs path/to/game
 
 | You can ask the AI to | You do this in the Gamseed studio |
 |---|---|
+| Find and play public games | Keep your saves (play in the browser) |
 | Create a game, upload it and publish it | Swap the build of a public game (needs a 6-digit code from your authenticator app) |
 | Upload games with images and audio, and Unity or Godot web exports (only where a shell and Node are available) | See why a build failed the automated checks |
 | Add images and a trailer | Edit the contents of a private game |
