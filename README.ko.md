@@ -9,11 +9,13 @@ Claude뿐 아니라 MCP(AI 앱에 도구를 연결하는 공통 방식)를 지�
 
 ## 바로 플레이하기
 
-가입도 로그인도 필요 없습니다. Claude에서는 다음 URL을 복사해, claude.ai에 로그인한 컴퓨터 브라우저의 **주소창에 붙여 넣어** 엽니다. 추가를 누른 뒤, 새 대화에서 이렇게 부탁하세요.
+가입도 로그인도 필요 없습니다. 사용하는 AI 앱(Claude, ChatGPT, Codex, Cursor 등)에 다음 한 줄을 붙여 넣으세요.
 
 ```
-https://claude.ai/customize/connectors?modal=add-custom-connector&connectorName=Gamseed%20Play&connectorUrl=https%3A%2F%2Fapi.gamseed.store%2Fmcp%2Fplay
+https://gamseed.store/agent-setup/prompt.md 를 읽고 그 절차대로 진행해서 Gamseed 게임을 플레이할 수 있게 해 줘.
 ```
+
+AI가 [설정 안내](https://gamseed.store/agent-setup/prompt.md)를 읽고 연결부터 안내합니다. 연결되면 이렇게 부탁하세요.
 
 > Gamseed에서 짧게 즐길 수 있는 게임을 찾아 줘.
 
@@ -41,7 +43,13 @@ https://claude.ai/customize/connectors?modal=add-custom-connector&connectorName=
 
 ## 연결 방법
 
-어떤 앱이든 입력하는 값은 같습니다. 필요한 쪽만 추가해도 되고, 둘 다 추가해도 됩니다.
+다음 한 줄을 붙여 넣으면 AI가 연결부터 안내합니다.
+
+```
+https://gamseed.store/agent-setup/prompt.md 를 읽고 그 절차대로 진행해서 내 게임을 Gamseed에 올릴 수 있게 해 줘.
+```
+
+직접 설정하려면 다음 값을 사용하세요. 어떤 앱이든 입력하는 값은 같습니다. 필요한 쪽만 추가해도 되고, 둘 다 추가해도 됩니다.
 
 | 항목 | 플레이 | 만들어 공개 |
 |---|---|---|

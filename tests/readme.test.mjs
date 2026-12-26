@@ -12,7 +12,7 @@ const links = (s) => all(s, /\]\(([^)\s]+)\)/g);
 const shape = (s) => ({
   headings: all(s, /^(#+) /gm),
   // 貼り付け用の文は言語ごとに違ってよい。その下のコマンドは同じ
-  code: all(s, /```\n([\s\S]*?)```/g).map((c) => c.split('\n').map((l) => (/^(claude|node|\/plugin) |^https:|^$/.test(l) ? l : '（文）'))),
+  code: all(s, /```\n([\s\S]*?)```/g).map((c) => c.split('\n').map((l) => (/^(claude|node|\/plugin) |^https:\S+$|^$/.test(l) ? l : '（文）'))),
   inline: all(s.replace(/```[\s\S]*?```/g, ''), /`([^`\n]+)`/g),
   links: links(s).filter((l) => !/^(#|README)/.test(l)).sort(),
   rows: s.match(/^\|/gm).length,
@@ -48,5 +48,7 @@ test('接続先は .mcp.json と同じで、空いた古いアカウント名を
     assert.deepEqual([...new Set(added)].sort(), Object.values(servers).map((s) => s.url).sort(), n);
     for (const [name, { url }] of Object.entries(servers)) assert.ok(read(n).includes(`\`${url}\``) && read(n).includes(`\`${name}\``), `${n} ${name}`);
   }
+  // 貼る1行は、遊ぶ・作るの2つ。URL のあとに空白がないと、続く文字まで URL として開かれることがある
+  for (const n of names) assert.equal(all(read(n), /(https:\/\/gamseed\.store\/agent-setup\/prompt\.md) /g).length, 2, n);
   for (const n of [...names, '.claude-plugin/plugin.json', '.claude-plugin/marketplace.json']) assert.ok(!read(n).includes('kousindjango'), n);
 });

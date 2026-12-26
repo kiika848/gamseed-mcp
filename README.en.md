@@ -9,11 +9,13 @@ It works with Claude and with other LLM apps that support MCP, a common way to c
 
 ## Play now
 
-No account or login needed. In Claude, copy this URL and **paste it into the address bar** of a computer browser where you are signed in to claude.ai. Press Add, then ask in a new chat:
+No account or login needed. Paste this line into the AI app you use (Claude, ChatGPT, Codex, Cursor and others).
 
 ```
-https://claude.ai/customize/connectors?modal=add-custom-connector&connectorName=Gamseed%20Play&connectorUrl=https%3A%2F%2Fapi.gamseed.store%2Fmcp%2Fplay
+Fetch and follow the instructions at https://gamseed.store/agent-setup/prompt.md to set me up to play Gamseed games.
 ```
+
+The AI reads the [setup instructions](https://gamseed.store/agent-setup/prompt.md) and guides you through connecting. Once connected, ask:
 
 > Find me a short game on Gamseed.
 
@@ -41,7 +43,13 @@ Each one is a single file, playable by tap alone, with saving and Japanese/Engli
 
 ## How to connect
 
-The values are the same in every app. Add the one you need, or both.
+Paste this line, and the AI guides you through connecting.
+
+```
+Fetch and follow the instructions at https://gamseed.store/agent-setup/prompt.md to set me up to make and publish a game on Gamseed.
+```
+
+To set it up yourself, use these values. The values are the same in every app. Add the one you need, or both.
 
 | Setting | Play | Make and publish |
 |---|---|---|

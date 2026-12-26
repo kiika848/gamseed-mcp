@@ -9,11 +9,13 @@ Claude のほか、MCP（AI アプリに道具をつなぐ共通の仕組み）�
 
 ## すぐ遊ぶ
 
-登録もログインも要りません。Claude なら、次の URL をコピーし、claude.ai にログインしたパソコンのブラウザの**アドレス欄に貼って**開きます。「追加」を押したら、新しい会話でこう頼みます。
+登録もログインも要りません。使っている AI アプリ（Claude、ChatGPT、Codex、Cursor など）に、次の1行を貼ります。
 
 ```
-https://claude.ai/customize/connectors?modal=add-custom-connector&connectorName=Gamseed%20Play&connectorUrl=https%3A%2F%2Fapi.gamseed.store%2Fmcp%2Fplay
+https://gamseed.store/agent-setup/prompt.md を読んで、その手順どおりに進めて、Gamseed のゲームを遊べるようにして。
 ```
+
+AI が[手順書](https://gamseed.store/agent-setup/prompt.md)を読み、つなぐところから案内します。つながったら、こう頼みます。
 
 > Gamseed で、短く遊べるゲームを探して。
 
@@ -41,7 +43,13 @@ https://claude.ai/customize/connectors?modal=add-custom-connector&connectorName=
 
 ## つなぎ方
 
-どのアプリでも、追加する値は同じです。使うほうだけでも、両方でも追加できます。
+次の1行を貼ると、AI がつなぐところから案内します。
+
+```
+https://gamseed.store/agent-setup/prompt.md を読んで、その手順どおりに進めて、私のゲームを Gamseed に載せられるようにして。
+```
+
+自分で設定するときは、次の値を使います。どのアプリでも、追加する値は同じです。使うほうだけでも、両方でも追加できます。
 
 | 項目 | 遊ぶ | 作って載せる |
 |---|---|---|

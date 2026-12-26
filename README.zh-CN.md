@@ -9,11 +9,13 @@
 
 ## 马上开始玩
 
-无需注册或登录。在 Claude 中，请复制以下 URL，**粘贴到**已登录 claude.ai 的电脑浏览器的**地址栏**中打开。点击“添加”后，在新对话中发送：
+无需注册或登录。把下面这一行粘贴到你使用的 AI 应用（Claude、ChatGPT、Codex、Cursor 等）中。
 
 ```
-https://claude.ai/customize/connectors?modal=add-custom-connector&connectorName=Gamseed%20Play&connectorUrl=https%3A%2F%2Fapi.gamseed.store%2Fmcp%2Fplay
+请阅读 https://gamseed.store/agent-setup/prompt.md 并按照其中的步骤操作，让我可以玩 Gamseed 上的游戏。
 ```
+
+AI 会阅读[设置说明](https://gamseed.store/agent-setup/prompt.md)，并从连接开始引导你。连接后，可以这样说：
 
 > 帮我在 Gamseed 上找一款能很快玩完的游戏。
 
@@ -41,7 +43,13 @@ https://claude.ai/customize/connectors?modal=add-custom-connector&connectorName=
 
 ## 连接方法
 
-在任何应用中，填写的值都相同。可以只添加需要的一个，也可以两个都添加。
+粘贴下面这一行，AI 会从连接开始引导你。
+
+```
+请阅读 https://gamseed.store/agent-setup/prompt.md 并按照其中的步骤操作，让我可以在 Gamseed 上制作并发布游戏。
+```
+
+如果想自己设置，请使用以下值。在任何应用中，填写的值都相同。可以只添加需要的一个，也可以两个都添加。
 
 | 项目 | 游玩 | 制作并发布 |
 |---|---|---|
