@@ -1,0 +1,116 @@
+<!doctype html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>よけろ！30秒</title>
+<style>
+  html, body { margin: 0; height: 100%; overflow: hidden; background: #14122b; color: #fff; font-family: system-ui, sans-serif; }
+  canvas { display: block; width: 100%; height: 100%; touch-action: none; }
+  #panel { position: fixed; inset: 0; display: grid; place-content: center; justify-items: center; gap: 12px; padding: 16px; text-align: center; background: #14122bd9; }
+  #panel[hidden] { display: none; }
+  h1, p { margin: 0; }
+  button { font: inherit; font-size: 20px; font-weight: 700; padding: 14px 36px; border: 0; border-radius: 999px; background: #ffd23f; color: #14122b; cursor: pointer; }
+</style>
+</head>
+<body>
+<canvas id="c"></canvas>
+<div id="panel"><h1 id="title"></h1><p id="text"></p><button id="go" disabled></button></div>
+<!-- Gamseed の SDK。パスはこのまま使う。手元で直接開くと読めないが、セーブなしで遊べる -->
+<script src="/sdk/playfirst-bridge.js"></script>
+<script>
+(async () => {
+  // ▼ ここを変えると、別のゲームになる
+  const GAME = {
+    seconds: 30,        // 逃げきる時間（秒）
+    playerSize: 16,     // 自分の大きさ
+    enemySize: 14,      // 敵の大きさ
+    enemySpeed: 170,    // 敵の速さ（はじめ）
+    speedUp: 7,         // 1秒ごとに速くなる量
+    spawnEvery: 0.42,   // 敵が出る間隔（秒）
+    player: '#ffd23f', enemy: '#ff4d6d', back: '#14122b',
+  };
+  const JA = { title: 'よけろ！30秒', how: '指かマウスで動かして、赤い玉をよけよう', start: 'はじめる', again: 'もう一度', win: '逃げきった！', lose: 'ぶつかった！', best: '最高記録', sec: '秒' };
+  const EN = { title: 'Dodge! 30 Seconds', how: 'Move with your finger or mouse. Avoid the red balls.', start: 'Start', again: 'Again', win: 'You made it!', lose: 'Hit!', best: 'Best', sec: 's' };
+
+  const $ = (id) => document.getElementById(id);
+  const canvas = $('c'), g = canvas.getContext('2d');
+  let T = JA, best = 0, on = false, time = 0, wait = 0, last = 0, w = 0, h = 0;
+  let me = { x: 0, y: 0 }, enemies = [];
+
+  function resize() {
+    const r = devicePixelRatio || 1;
+    w = innerWidth; h = innerHeight;
+    canvas.width = w * r; canvas.height = h * r;
+    g.setTransform(r, 0, 0, r, 0, 0);
+    me.x = Math.min(me.x, w); me.y = Math.min(me.y, h);
+    if (!on) draw();
+  }
+  function start() {
+    me = { x: w / 2, y: h * 0.7 };
+    enemies = []; time = 0; wait = 0; on = true;
+    $('panel').hidden = true;
+    last = performance.now();
+    requestAnimationFrame(tick);
+  }
+  function finish(won) {
+    on = false;
+    if (won) sdk?.track.complete();
+    if (time > best) { best = Math.min(time, GAME.seconds); save(); }
+    $('title').textContent = won ? T.win : T.lose;
+    $('text').textContent = `${time.toFixed(1)}${T.sec}（${T.best} ${best.toFixed(1)}${T.sec}）`;
+    $('go').textContent = T.again;
+    $('panel').hidden = false;
+  }
+  function tick(now) {
+    if (!on) return;
+    const dt = Math.min((now - last) / 1000, 0.05); // 画面を離れて戻ったとき、一気に進まないように
+    last = now; time += dt; wait -= dt;
+    if (wait <= 0) {
+      wait = GAME.spawnEvery;
+      const x = Math.random() * w, a = Math.atan2(me.y + 20, me.x - x) + (Math.random() - 0.5) * 0.7;
+      const v = GAME.enemySpeed + GAME.speedUp * time;
+      enemies.push({ x, y: -20, vx: Math.cos(a) * v, vy: Math.sin(a) * v });
+    }
+    for (const e of enemies) { e.x += e.vx * dt; e.y += e.vy * dt; }
+    enemies = enemies.filter((e) => e.y < h + 40 && e.x > -40 && e.x < w + 40);
+    draw();
+    if (enemies.some((e) => Math.hypot(e.x - me.x, e.y - me.y) < GAME.playerSize + GAME.enemySize - 4)) return finish(false);
+    if (time >= GAME.seconds) return finish(true);
+    requestAnimationFrame(tick);
+  }
+  function ball(x, y, r, color) { g.fillStyle = color; g.beginPath(); g.arc(x, y, r, 0, Math.PI * 2); g.fill(); }
+  function draw() {
+    g.fillStyle = GAME.back; g.fillRect(0, 0, w, h);
+    for (const e of enemies) ball(e.x, e.y, GAME.enemySize, GAME.enemy);
+    if (!on) return;
+    ball(me.x, me.y, GAME.playerSize, GAME.player);
+    g.fillStyle = '#fff'; g.font = '700 28px system-ui, sans-serif'; g.textAlign = 'center';
+    g.fillText(Math.max(0, GAME.seconds - time).toFixed(1), w / 2, 44);
+  }
+  const move = (e) => { if (on) me = { x: e.clientX, y: e.clientY }; };
+  canvas.addEventListener('pointerdown', move);
+  canvas.addEventListener('pointermove', move);
+  addEventListener('resize', resize);
+  $('go').onclick = start;
+
+  // 起動したら、まず init() を呼ぶ。呼ばないと Gamseed の自動チェックに通らない
+  const sdk = window.Playfirst;
+  if (sdk) {
+    const session = await sdk.init();
+    const locale = session?.player?.locale;
+    if (locale && !locale.startsWith('ja')) T = EN;
+    try { best = (await sdk.save.read('best'))?.json().best ?? 0; } catch { /* 読めなくても遊べる */ }
+  }
+  async function save() {
+    try { await sdk?.save.write('best', { best }); } catch { /* 保存できなくても、ゲームは止めない */ }
+  }
+  document.title = $('title').textContent = T.title;
+  $('text').textContent = T.how;
+  $('go').textContent = T.start;
+  $('go').disabled = false;
+  resize();
+})();
+</script>
+</body>
+</html>

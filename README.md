@@ -5,15 +5,25 @@
 Claude に頼んで作った HTML ゲームを、そのまま [Gamseed](https://gamseed.store) に載せて公開できます。
 Gamseed は、ゲームのアイデアを遊べる形で共有できる場所です。
 
-このリポジトリには、Claude Code のプラグイン（MCP の接続先とスキル）と、見本のゲームが入っています。
+このリポジトリには、Claude Code のプラグイン（MCP の接続先とスキル）と、改造して使えるゲームのひな形が入っています。
 
-## 始める前に要るもの
+## 3ステップで最初の1本
 
-> **いまは招待制ベータです。** 参加コードがないと、スタジオを作れず、ゲームを載せられません。
+1. **準備する**（最初の1回だけ）：https://gamseed.store/studio でログインし、二段階認証を設定して、最初の作品を作ります。スマホの認証アプリ（Google Authenticator など）が要ります。参加コードは要りません。
+2. **Claude とつなぐ**：[Claude Code](#claude-code-でつなぐ) か [claude.ai](#claudeai-でつなぐ) からつなぎます。
+3. **頼む**：次の一言を送ります。
 
-1. **参加コード**：https://gamseed.store/beta から申し込みます。
-2. **スタジオ**：届いた参加コードを使い、https://gamseed.store/studio で作ります。
-3. **認証アプリ**：スタジオの操作には、6桁のコードによる二段階認証が要ります。
+   > Gamseed に載せる、最初のゲームを作って。
+
+Claude が「よける・止める・解く」の3つから選んでもらい、[ひな形](templates)を改造して、遊んで確かめてから公開まで進めます。準備の前でも、ゲーム作りは始められます。
+
+| ひな形 | どんなゲームか |
+|---|---|
+| [よける](templates/dodge/index.html) | 指で動かして、30秒逃げきる |
+| [止める](templates/timing/index.html) | 動く針を、緑の所でぴたっと止める |
+| [解く](templates/puzzle/index.html) | 押すと隣も切り替わる明かりを、全部消す |
+
+どれも1ファイルで、スマホのタップだけで遊べます。保存・日本語と英語の切り替えも入っています。ブラウザで直接開いても遊べます。
 
 ## Claude Code でつなぐ
 
@@ -35,6 +45,8 @@ Claude Code の中で、順に実行します。
 claude mcp add --transport http gamseed https://api.gamseed.store/mcp
 ```
 
+この場合、スキル・ひな形・投稿前チェックは入りません。
+
 ## claude.ai でつなぐ
 
 1. 設定の「コネクタ」で、カスタムコネクタを追加します。
@@ -51,7 +63,15 @@ claude mcp add --transport http gamseed https://api.gamseed.store/mcp
 
 > 「タップカウンター」をいったん非公開にして。
 
-すぐ試したいときは、見本の [examples/tap-counter](examples/tap-counter/index.html) を載せるように頼んでください。
+SDK の使い方だけを見たいときは、小さな見本 [examples/tap-counter](examples/tap-counter/index.html) があります。
+
+## 投稿前チェック
+
+自動チェックに落ちる書き方（SDK の読み忘れ、外のファイル、名前の間違いなど）を、上げる前に見つけます。Claude が使いますが、自分でも動かせます（Node 18 以上。何も送りません）。
+
+```
+node skills/publish-game/scripts/check-game.mjs <ゲームのフォルダ>
+```
 
 ## できること・できないこと
 
@@ -71,7 +91,9 @@ Gamseed の[開発者画面](https://gamseed.store/studio)の「Claude との接
 
 ## 困ったとき
 
-このリポジトリの [Issues](https://github.com/kousindjango/gamseed-mcp/issues) に書いてください。参加コード・トークン・メールアドレスは書かないでください。
+よくある原因と直し方は、[困ったときの一覧](skills/publish-game/references/troubleshooting.md)にあります。
+
+それでも直らないときは、このリポジトリの [Issues](https://github.com/kousindjango/gamseed-mcp/issues) に書いてください。トークン・確認コード・メールアドレスは書かないでください。
 
 ## 規約とライセンス
 

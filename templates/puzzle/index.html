@@ -1,0 +1,125 @@
+<!doctype html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>あかりを消して</title>
+<style>
+  html, body { margin: 0; height: 100%; background: #22223b; color: #f2e9e4; font-family: system-ui, sans-serif; }
+  main { min-height: 100%; display: grid; place-content: center; justify-items: center; gap: 14px; text-align: center; padding: 16px; box-sizing: border-box; }
+  h1, p { margin: 0; }
+  #msg { min-height: 1.6em; }
+  #board { display: grid; gap: 8px; width: min(84vw, 56vh, 420px); }
+  #board button { aspect-ratio: 1; border: 0; border-radius: 14px; background: #3a3a5c; cursor: pointer; touch-action: manipulation; transition: background .12s; }
+  #board button.on { background: #ffe066; }
+  #board button:focus-visible { outline: 3px solid #fff; }
+  .row { display: flex; gap: 10px; }
+  .row button { font: inherit; font-weight: 700; padding: 12px 24px; border: 0; border-radius: 999px; background: #9a8c98; color: #22223b; cursor: pointer; }
+  #next { background: #ffe066; }
+  [hidden] { display: none !important; }
+</style>
+</head>
+<body>
+<main>
+  <h1 id="title"></h1>
+  <p id="level"></p>
+  <div id="board"></div>
+  <p id="msg" role="status"></p>
+  <div class="row"><button id="retry" disabled></button><button id="next" hidden></button></div>
+</main>
+<!-- Gamseed の SDK。パスはこのまま使う。手元で直接開くと読めないが、セーブなしで遊べる -->
+<script src="/sdk/playfirst-bridge.js"></script>
+<script>
+(async () => {
+  // ▼ ここを変えると、別のゲームになる
+  const GAME = {
+    size: (level) => (level < 4 ? 3 : level < 9 ? 4 : 5),   // 面ごとの、盤の1辺のマス
+    shuffles: (level) => Math.min(1 + level, 12),           // 面ごとの、混ぜる回数（多いほど難しい）
+    levels: 12,                                             // 面の数
+    // 押したマスから見て、一緒に切り替わるマス [横, 縦]。斜めにすると、まったく別の手ざわりになる
+    pattern: [[0, 0], [1, 0], [-1, 0], [0, 1], [0, -1]],
+  };
+  const JA = { title: 'あかりを消して', how: '押したマスと、となりの明かりが切り替わる。全部消そう', level: '面', retry: 'やり直す', next: '次の面へ', clear: 'クリア！', all: '全部クリア！ おめでとう！', first: '最初から', tile: 'マス' };
+  const EN = { title: 'Lights Off', how: 'Tapping flips a light and its neighbours. Turn them all off.', level: 'Level', retry: 'Reset', next: 'Next', clear: 'Clear!', all: 'All clear! Well done!', first: 'Start over', tile: 'Tile' };
+
+  const $ = (id) => document.getElementById(id);
+  let T = JA, level = 1, size = 3, cells = [], initial = [], done = false;
+
+  function flip(i) {
+    const x = i % size, y = Math.floor(i / size);
+    for (const [dx, dy] of GAME.pattern) {
+      const a = x + dx, b = y + dy;
+      if (a >= 0 && a < size && b >= 0 && b < size) cells[b * size + a] = !cells[b * size + a];
+    }
+  }
+  function make() {
+    size = GAME.size(level);
+    // 全部消えた盤から、押す操作だけで混ぜる。だから必ず解ける
+    do {
+      cells = Array(size * size).fill(false);
+      const all = [...cells.keys()].sort(() => Math.random() - 0.5);
+      for (const i of all.slice(0, GAME.shuffles(level))) flip(i);
+    } while (!cells.some(Boolean));
+    initial = [...cells];
+    build();
+  }
+  function build() {
+    done = false;
+    $('board').style.gridTemplateColumns = `repeat(${size}, 1fr)`;
+    $('board').replaceChildren(...cells.map((_, i) => {
+      const b = document.createElement('button');
+      b.onclick = () => press(i);
+      return b;
+    }));
+    $('level').textContent = `${T.level} ${level} / ${GAME.levels}`;
+    $('msg').textContent = level === 1 ? T.how : '';
+    $('next').hidden = true;
+    draw();
+  }
+  function draw() {
+    [...$('board').children].forEach((b, i) => {
+      b.className = cells[i] ? 'on' : '';
+      b.setAttribute('aria-label', `${T.tile} ${i + 1}`);
+      b.setAttribute('aria-pressed', String(cells[i]));
+    });
+  }
+  function press(i) {
+    if (done) return;
+    flip(i);
+    draw();
+    if (cells.some(Boolean)) return;
+    done = true;
+    const last = level >= GAME.levels;
+    sdk?.track.checkpoint(`level-${level}`);
+    if (last) sdk?.track.complete();
+    $('msg').textContent = last ? T.all : T.clear;
+    $('next').textContent = last ? T.first : T.next;
+    $('next').hidden = false;
+    level = last ? 1 : level + 1;
+    save();
+  }
+  $('retry').onclick = () => { if (!done) { cells = [...initial]; build(); } };
+  $('next').onclick = make;
+
+  // 起動したら、まず init() を呼ぶ。呼ばないと Gamseed の自動チェックに通らない
+  const sdk = window.Playfirst;
+  if (sdk) {
+    const session = await sdk.init();
+    const locale = session?.player?.locale;
+    if (locale && !locale.startsWith('ja')) T = EN;
+    try {
+      const saved = (await sdk.save.read('level'))?.json().level;
+      if (Number.isInteger(saved) && saved >= 1 && saved <= GAME.levels) level = saved;
+    } catch { /* 読めなくても遊べる */ }
+  }
+  async function save() {
+    try { await sdk?.save.write('level', { level }); } catch { /* 保存できなくても、ゲームは止めない */ }
+  }
+  document.title = $('title').textContent = T.title;
+  $('retry').textContent = T.retry;
+  $('retry').disabled = false;
+  make();
+})();
+</script>
+</body>
+</html>
