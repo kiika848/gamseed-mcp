@@ -74,21 +74,12 @@ claude plugin install gamseed@gamseed
 
 ### claude.ai
 
-다음 URL을 복사해, claude.ai에 로그인한 컴퓨터 브라우저의 **주소창에 붙여 넣어** 엽니다. 이름과 URL이 입력된 추가 화면이 나오면 확인하고 추가를 누르세요. 링크로 누르면 이름과 URL이 사라질 수 있습니다.
+claude.ai에 로그인한 컴퓨터 브라우저에서 필요한 링크를 누르세요. 이름과 URL이 입력된 추가 화면이 나오면 확인하고 추가를 누르세요.
 
-플레이:
+- 플레이: [Gamseed Play](https://gamseed.store/agent-setup/claude/play)
+- 만들어 공개(추가한 뒤 연결을 눌러 로그인합니다): [Gamseed](https://gamseed.store/agent-setup/claude/create)
 
-```
-https://claude.ai/customize/connectors?modal=add-custom-connector&connectorName=Gamseed%20Play&connectorUrl=https%3A%2F%2Fapi.gamseed.store%2Fmcp%2Fplay
-```
-
-만들어 공개(추가한 뒤 연결을 눌러 로그인합니다):
-
-```
-https://claude.ai/customize/connectors?modal=add-custom-connector&connectorName=Gamseed&connectorUrl=https%3A%2F%2Fapi.gamseed.store%2Fmcp
-```
-
-추가 화면이 열리지 않거나 이름과 URL이 비어 있으면 [커넥터 화면](https://claude.ai/customize/connectors)에서 추가 → 사용자 지정 커넥터 추가를 선택하고, 위 표의 이름과 URL을 입력하세요.
+이름과 URL이 비어 있으면 링크를 복사해 브라우저 주소창에 붙여 넣어 여세요. 그래도 안 되면 [커넥터 화면](https://claude.ai/customize/connectors)에서 추가 → 사용자 지정 커넥터 추가를 선택하고, 위 표의 이름과 URL을 입력하세요.
 
 Free 요금제에서는 사용자 지정 커넥터를 하나만 추가할 수 있습니다. 스킬과 템플릿도 쓰려면 [플러그인 페이지](https://claude.ai/customize/plugins)에서 이 저장소를 마켓플레이스로 추가하세요.
 

@@ -74,21 +74,12 @@ Then reopen Claude Code. That is all you need to play. To make and publish, open
 
 ### claude.ai
 
-Copy a URL below and **paste it into the address bar** of a computer browser where you are signed in to claude.ai. The add screen opens with the name and URL filled in. Check them and press Add. If you click it as a link, the name and URL can get lost.
+In a computer browser where you are signed in to claude.ai, click the link you need. The add screen opens with the name and URL filled in. Check them and press Add.
 
-Play:
+- Play: [Gamseed Play](https://gamseed.store/agent-setup/claude/play)
+- Make and publish (then press Connect and log in): [Gamseed](https://gamseed.store/agent-setup/claude/create)
 
-```
-https://claude.ai/customize/connectors?modal=add-custom-connector&connectorName=Gamseed%20Play&connectorUrl=https%3A%2F%2Fapi.gamseed.store%2Fmcp%2Fplay
-```
-
-Make and publish (then press Connect and log in):
-
-```
-https://claude.ai/customize/connectors?modal=add-custom-connector&connectorName=Gamseed&connectorUrl=https%3A%2F%2Fapi.gamseed.store%2Fmcp
-```
-
-If the add screen does not open, or the name and URL are blank, go to [Connectors](https://claude.ai/customize/connectors), choose Add, then Add custom connector, and enter the name and URL from the table above.
+If the name and URL are blank, copy the link and paste it into the address bar. If that does not work either, go to [Connectors](https://claude.ai/customize/connectors), choose Add, then Add custom connector, and enter the name and URL from the table above.
 
 The Free plan allows one custom connector. To use the skills and templates too, add this repository as a marketplace on the [plugins page](https://claude.ai/customize/plugins).
 

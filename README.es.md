@@ -74,21 +74,12 @@ Después vuelve a abrir Claude Code. Para jugar no necesitas nada más. Para cre
 
 ### claude.ai
 
-Copia una de estas URL y **pégala en la barra de direcciones** de un navegador de ordenador con la sesión de claude.ai iniciada. Se abre la pantalla para añadir con el nombre y la URL ya puestos. Compruébalos y pulsa Añadir. Si la pulsas como enlace, el nombre y la URL pueden perderse.
+En un navegador de ordenador con la sesión de claude.ai iniciada, pulsa el enlace que necesites. Se abre la pantalla para añadir con el nombre y la URL ya puestos. Compruébalos y pulsa Añadir.
 
-Jugar:
+- Jugar: [Gamseed Play](https://gamseed.store/agent-setup/claude/play)
+- Crear y publicar (después pulsa Conectar e inicia sesión): [Gamseed](https://gamseed.store/agent-setup/claude/create)
 
-```
-https://claude.ai/customize/connectors?modal=add-custom-connector&connectorName=Gamseed%20Play&connectorUrl=https%3A%2F%2Fapi.gamseed.store%2Fmcp%2Fplay
-```
-
-Crear y publicar (después pulsa Conectar e inicia sesión):
-
-```
-https://claude.ai/customize/connectors?modal=add-custom-connector&connectorName=Gamseed&connectorUrl=https%3A%2F%2Fapi.gamseed.store%2Fmcp
-```
-
-Si la pantalla no se abre, o el nombre y la URL están vacíos, ve a [Conectores](https://claude.ai/customize/connectors), elige Añadir y luego Añadir conector personalizado, e introduce el nombre y la URL de la tabla de arriba.
+Si el nombre y la URL están vacíos, copia el enlace y pégalo en la barra de direcciones. Si tampoco funciona, ve a [Conectores](https://claude.ai/customize/connectors), elige Añadir y luego Añadir conector personalizado, e introduce el nombre y la URL de la tabla de arriba.
 
 El plan Free permite un solo conector personalizado. Para usar también las skills y las plantillas, añade este repositorio como marketplace en la [página de plugins](https://claude.ai/customize/plugins).
 

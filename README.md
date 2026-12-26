@@ -74,21 +74,12 @@ claude plugin install gamseed@gamseed
 
 ### claude.ai
 
-次の URL をコピーし、claude.ai にログインしたパソコンのブラウザの**アドレス欄に貼って**開きます。名前と URL の入った追加画面が出るので、確かめて「追加」を押してください。リンクとして押すと、名前と URL が消えることがあります。
+claude.ai にログインしたパソコンのブラウザで、使うほうのリンクを押します。名前と URL の入った追加画面が出るので、確かめて「追加」を押してください。
 
-遊ぶ：
+- 遊ぶ：[Gamseed Play](https://gamseed.store/agent-setup/claude/play)
+- 作って載せる（追加したあと「接続」を押してログインします）：[Gamseed](https://gamseed.store/agent-setup/claude/create)
 
-```
-https://claude.ai/customize/connectors?modal=add-custom-connector&connectorName=Gamseed%20Play&connectorUrl=https%3A%2F%2Fapi.gamseed.store%2Fmcp%2Fplay
-```
-
-作って載せる（追加したあと「接続」を押してログインします）：
-
-```
-https://claude.ai/customize/connectors?modal=add-custom-connector&connectorName=Gamseed&connectorUrl=https%3A%2F%2Fapi.gamseed.store%2Fmcp
-```
-
-追加画面が開かないときや、名前と URL が空のときは、[コネクタの画面](https://claude.ai/customize/connectors)で「追加」→「カスタムコネクタを追加」を選び、上の表の名前と URL を入れます。
+名前と URL が空のときは、リンクをコピーして、ブラウザのアドレス欄に貼って開きます。それでも出ないときは、[コネクタの画面](https://claude.ai/customize/connectors)で「追加」→「カスタムコネクタを追加」を選び、上の表の名前と URL を入れます。
 
 Free プランで追加できるカスタムコネクタは1つです。スキルやひな形も使うときは、[プラグインのページ](https://claude.ai/customize/plugins)で、このリポジトリをマーケットプレイスとして追加します。
 

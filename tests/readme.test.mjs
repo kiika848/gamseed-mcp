@@ -42,10 +42,9 @@ test('接続先は .mcp.json と同じで、空いた古いアカウント名を
   // 遊ぶ・作るの両方が、1つのプラグインに入っている
   assert.deepEqual(Object.keys(servers).sort(), ['gamseed', 'gamseed-play']);
   for (const n of names) {
-    // Claude の入力済みの追加画面も、同じ接続先を指す。押すと入力が消えることがあるので、リンクにはしない
-    assert.ok(!links(read(n)).some((l) => l.includes('add-custom-connector')), n);
-    const added = all(read(n), /^(https:\S+add-custom-connector\S+)$/gm).map((l) => new URL(l).searchParams.get('connectorUrl'));
-    assert.deepEqual([...new Set(added)].sort(), Object.values(servers).map((s) => s.url).sort(), n);
+    // Claude の追加画面へは、Gamseed を経由するリンクで開く。claude.ai の入力済みの URL を会話の中から直接押すと、入力が消える
+    assert.ok(!read(n).includes('add-custom-connector'), n);
+    for (const kind of ['play', 'create']) assert.ok(links(read(n)).includes(`https://gamseed.store/agent-setup/claude/${kind}`), `${n} ${kind}`);
     for (const [name, { url }] of Object.entries(servers)) assert.ok(read(n).includes(`\`${url}\``) && read(n).includes(`\`${name}\``), `${n} ${name}`);
   }
   // 貼る1行は、遊ぶ・作るの2つ。URL のあとに空白がないと、続く文字まで URL として開かれることがある

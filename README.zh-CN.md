@@ -74,21 +74,12 @@ claude plugin install gamseed@gamseed
 
 ### claude.ai
 
-复制以下 URL，**粘贴到**已登录 claude.ai 的电脑浏览器的**地址栏**中打开。添加页面会自动填好名称和 URL，确认后点击“添加”。如果作为链接点击，名称和 URL 可能会丢失。
+在已登录 claude.ai 的电脑浏览器中，点击你需要的链接。添加页面会自动填好名称和 URL，确认后点击“添加”。
 
-游玩：
+- 游玩：[Gamseed Play](https://gamseed.store/agent-setup/claude/play)
+- 制作并发布（添加后点击“连接”并登录）：[Gamseed](https://gamseed.store/agent-setup/claude/create)
 
-```
-https://claude.ai/customize/connectors?modal=add-custom-connector&connectorName=Gamseed%20Play&connectorUrl=https%3A%2F%2Fapi.gamseed.store%2Fmcp%2Fplay
-```
-
-制作并发布（添加后点击“连接”并登录）：
-
-```
-https://claude.ai/customize/connectors?modal=add-custom-connector&connectorName=Gamseed&connectorUrl=https%3A%2F%2Fapi.gamseed.store%2Fmcp
-```
-
-如果添加页面打不开，或者名称和 URL 是空的，请在[连接器页面](https://claude.ai/customize/connectors)选择“添加”→“添加自定义连接器”，并填写上表中的名称和 URL。
+如果名称和 URL 是空的，请复制链接并粘贴到浏览器的地址栏中打开。如果仍然不行，请在[连接器页面](https://claude.ai/customize/connectors)选择“添加”→“添加自定义连接器”，并填写上表中的名称和 URL。
 
 Free 套餐只能添加一个自定义连接器。如果还想使用技能和模板，请在[插件页面](https://claude.ai/customize/plugins)把本仓库添加为插件市场。
 
