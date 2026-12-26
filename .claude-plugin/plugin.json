@@ -1,13 +1,13 @@
 {
   "name": "gamseed",
   "description": "Publish browser games to Gamseed from Claude / Claude で作った HTML ゲームを Gamseed に載せる",
-  "version": "0.3.0",
+  "version": "0.3.1",
   "author": {
-    "name": "kousindjango",
-    "url": "https://github.com/kousindjango"
+    "name": "kiika848",
+    "url": "https://github.com/kiika848"
   },
   "homepage": "https://gamseed.store",
-  "repository": "https://github.com/kousindjango/gamseed-mcp",
+  "repository": "https://github.com/kiika848/gamseed-mcp",
   "license": "MIT",
   "keywords": [
     "game",

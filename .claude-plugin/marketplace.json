@@ -1,7 +1,7 @@
 {
   "name": "gamseed",
   "description": "Gamseed の公式プラグイン / Official plugin for Gamseed",
-  "owner": { "name": "kousindjango", "url": "https://github.com/kousindjango" },
+  "owner": { "name": "kiika848", "url": "https://github.com/kiika848" },
   "plugins": [
     {
       "name": "gamseed",
