@@ -1,7 +1,7 @@
 {
   "name": "gamseed",
-  "description": "Publish browser games to Gamseed from Claude / Claude で作った HTML ゲームを Gamseed に載せる",
-  "version": "0.3.1",
+  "description": "Play Gamseed games in chat, and make and publish your own / Gamseed のゲームを会話で探して遊び、自分でも作って載せる",
+  "version": "0.4.0",
   "author": {
     "name": "kiika848",
     "url": "https://github.com/kiika848"

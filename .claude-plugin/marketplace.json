@@ -6,7 +6,7 @@
     {
       "name": "gamseed",
       "source": "./",
-      "description": "Publish browser games to Gamseed from Claude / Claude で作った HTML ゲームを Gamseed に載せる"
+      "description": "Play Gamseed games in chat, and make and publish your own / Gamseed のゲームを会話で探して遊び、自分でも作って載せる"
     }
   ]
 }

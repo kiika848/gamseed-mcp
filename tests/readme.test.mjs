@@ -11,7 +11,8 @@ const links = (s) => all(s, /\]\(([^)\s]+)\)/g);
 /** 言語が違っても同じはずのもの：見出しの段・コマンド・接続の値・リンク・表の行数・頼み方の数 */
 const shape = (s) => ({
   headings: all(s, /^(#+) /gm),
-  code: all(s, /```\n([\s\S]*?)```/g),
+  // 貼り付け用の文は言語ごとに違ってよい。その下のコマンドは同じ
+  code: all(s, /```\n([\s\S]*?)```/g).map((c) => c.split('\n').map((l) => (/^(claude|node|\/plugin) |^$/.test(l) ? l : '（文）'))),
   inline: all(s.replace(/```[\s\S]*?```/g, ''), /`([^`\n]+)`/g),
   links: links(s).filter((l) => !/^(#|README)/.test(l)).sort(),
   rows: s.match(/^\|/gm).length,
@@ -37,7 +38,14 @@ for (const n of names) {
   });
 }
 test('接続先は .mcp.json と同じで、空いた古いアカウント名を案内しない（他人に取られると、別のリポジトリにつながる）', () => {
-  const { url } = JSON.parse(read('.mcp.json')).mcpServers.gamseed;
-  for (const n of names) assert.ok(read(n).includes(`\`${url}\``), n);
+  const servers = JSON.parse(read('.mcp.json')).mcpServers;
+  // 遊ぶ・作るの両方が、1つのプラグインに入っている
+  assert.deepEqual(Object.keys(servers).sort(), ['gamseed', 'gamseed-play']);
+  for (const n of names) {
+    // Claude の入力済みの追加画面のリンクも、同じ接続先を指す
+    const added = links(read(n)).filter((l) => l.includes('add-custom-connector')).map((l) => new URL(l).searchParams.get('connectorUrl'));
+    assert.deepEqual([...new Set(added)].sort(), Object.values(servers).map((s) => s.url).sort(), n);
+    for (const [name, { url }] of Object.entries(servers)) assert.ok(read(n).includes(`\`${url}\``) && read(n).includes(`\`${name}\``), `${n} ${name}`);
+  }
   for (const n of [...names, '.claude-plugin/plugin.json', '.claude-plugin/marketplace.json']) assert.ok(!read(n).includes('kousindjango'), n);
 });

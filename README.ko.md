@@ -2,14 +2,22 @@
 
 [日本語](README.md) | [English](README.en.md) | [简体中文](README.zh-CN.md) | 한국어 | [Español](README.es.md)
 
-AI로 만든 브라우저 게임을 대화만으로 [Gamseed](https://gamseed.store)에 올려 공개할 수 있습니다.
-Gamseed는 게임 아이디어를 직접 플레이할 수 있는 형태로 공유하는 곳입니다.
+AI 채팅 안에서 브라우저 게임을 **찾아 플레이**하고, 직접 **만들어 공개**할 수도 있습니다. 둘 다 이 플러그인 하나에 들어 있습니다.
+[Gamseed](https://gamseed.store)는 게임 아이디어를 직접 플레이할 수 있는 형태로 공유하는 곳입니다.
 
-Claude뿐 아니라 MCP(AI 앱에 도구를 연결하는 공통 방식)를 지원하는 다른 LLM 앱에서도 사용할 수 있습니다. 이 저장소에는 연결 설정, Claude Code 플러그인, 고쳐서 쓸 수 있는 게임 템플릿이 들어 있습니다.
+Claude뿐 아니라 MCP(AI 앱에 도구를 연결하는 공통 방식)를 지원하는 다른 LLM 앱에서도 사용할 수 있습니다. 이 저장소에는 연결 설정, Claude 플러그인, 고쳐서 쓸 수 있는 게임 템플릿이 들어 있습니다.
+
+## 바로 플레이하기
+
+가입도 로그인도 필요 없습니다. Claude에서는 [**Claude에 추가**](https://claude.ai/customize/connectors?modal=add-custom-connector&connectorName=Gamseed%20Play&connectorUrl=https%3A%2F%2Fapi.gamseed.store%2Fmcp%2Fplay)를 열어 추가를 누른 뒤, 새 대화에서 이렇게 부탁하세요.
+
+> Gamseed에서 짧게 즐길 수 있는 게임을 찾아 줘.
+
+대화 안에 화면을 띄울 수 있는 앱에서는 그대로 플레이할 수 있습니다. 화면이 나오지 않는 앱이나 대화 안에서 실행되지 않는 작품은 브라우저에서 플레이할 링크를 보내 줍니다. 대화 안의 저장 데이터는 남지 않습니다. 다른 앱은 [연결 방법](#연결-방법)을 보세요.
 
 ## 3단계로 만드는 첫 게임
 
-1. **준비하기**(처음 한 번만): [개발자 화면](https://gamseed.store/studio)에 로그인해 2단계 인증을 설정하고, 그곳에서 첫 작품을 만듭니다. Google Authenticator 같은 인증 앱이 필요합니다. 초대 코드는 필요 없습니다. 개발자 화면은 현재 일본어로만 제공됩니다.
+1. **준비하기**(처음 한 번만): [개발자 화면](https://gamseed.store/studio)에 로그인해 이용약관에 동의하고, 그곳에서 첫 작품을 만듭니다. 초대 코드는 필요 없습니다. 인증 앱 등록은 첫 작품이 공개된 뒤에 요청됩니다. 개발자 화면은 현재 일본어로만 제공됩니다.
 2. **연결하기**: 사용하는 AI 앱에 Gamseed를 추가합니다([연결 방법](#연결-방법)).
 3. **부탁하기**: 다음 문장을 보냅니다.
 
@@ -29,52 +37,51 @@ Claude뿐 아니라 MCP(AI 앱에 도구를 연결하는 공통 방식)를 지�
 
 ## 연결 방법
 
-어떤 앱이든 입력하는 값은 같습니다.
+어떤 앱이든 입력하는 값은 같습니다. 필요한 쪽만 추가해도 되고, 둘 다 추가해도 됩니다.
 
-| 항목 | 값 |
-|---|---|
-| 이름 | `gamseed` |
-| 종류 | 원격 MCP 서버(Streamable HTTP) |
-| URL | `https://api.gamseed.store/mcp` |
-| 인증 | OAuth(브라우저에서 Gamseed에 로그인) |
+| 항목 | 플레이 | 만들어 공개 |
+|---|---|---|
+| 이름 | `gamseed-play` | `gamseed` |
+| 종류 | 원격 MCP 서버(Streamable HTTP) | 원격 MCP 서버(Streamable HTTP) |
+| URL | `https://api.gamseed.store/mcp/play` | `https://api.gamseed.store/mcp` |
+| 인증 | 없음 | OAuth(브라우저에서 Gamseed에 로그인) |
 
-브라우저가 열리면 Gamseed에 로그인하고, 인증 앱의 코드를 요구하면 입력한 뒤 「許可する」(허용)를 누릅니다. **직접 연결을 시작했을 때만 허용하세요.** 다른 사람이 보낸 링크로 이 화면이 열렸다면 닫아 주세요.
+`gamseed`를 연결하면 브라우저가 열립니다. Gamseed에 로그인하고, 인증 앱의 코드를 요구하면 입력한 뒤 「許可する」(허용)를 누릅니다. **직접 연결을 시작했을 때만 허용하세요.** 다른 사람이 보낸 링크로 이 화면이 열렸다면 닫아 주세요.
 
 ### Claude Code
 
-Claude Code 안에서 순서대로 실행합니다. 스킬, 템플릿, 업로드 전 검사도 함께 설치됩니다.
+아래 내용을 그대로 붙여 넣으면 Claude가 플러그인을 설치합니다. 플레이와 제작 연결, 스킬, 템플릿, 업로드 전 검사가 함께 설치됩니다.
 
 ```
-/plugin marketplace add kiika848/gamseed-mcp
+다음 두 명령을 순서대로 실행해서 Gamseed 플러그인을 설치해 줘.
+claude plugin marketplace add kiika848/gamseed-mcp
+claude plugin install gamseed@gamseed
 ```
 
-```
-/plugin install gamseed@gamseed
-```
-
-그런 다음 `/mcp`를 열고 `gamseed`를 선택해 로그인합니다.
-
-플러그인 없이 MCP만 연결할 수도 있습니다(터미널에서 실행).
-
-```
-claude mcp add --transport http gamseed https://api.gamseed.store/mcp
-```
+그런 다음 Claude Code를 다시 엽니다. 플레이만 한다면 이것으로 충분합니다. 만들어 공개하려면 `/mcp`를 열고 `gamseed`를 선택해 로그인합니다.
 
 ### claude.ai
 
-설정의 커넥터에서 사용자 지정 커넥터를 추가하고, 위의 URL을 입력한 뒤 연결을 누릅니다.
+이름과 URL이 입력된 추가 화면이 열립니다. 확인하고 추가를 누르세요.
+
+- 플레이: [Gamseed Play 추가](https://claude.ai/customize/connectors?modal=add-custom-connector&connectorName=Gamseed%20Play&connectorUrl=https%3A%2F%2Fapi.gamseed.store%2Fmcp%2Fplay)
+- 만들어 공개: [Gamseed 추가](https://claude.ai/customize/connectors?modal=add-custom-connector&connectorName=Gamseed&connectorUrl=https%3A%2F%2Fapi.gamseed.store%2Fmcp)(추가한 뒤 연결을 눌러 로그인합니다)
+
+Free 요금제에서는 사용자 지정 커넥터를 하나만 추가할 수 있습니다. 스킬과 템플릿도 쓰려면 [플러그인 페이지](https://claude.ai/customize/plugins)에서 이 저장소를 마켓플레이스로 추가하세요.
 
 ### 그 밖의 LLM 앱
 
-원격 MCP 서버를 OAuth로 추가할 수 있는 앱이라면 연결할 수 있습니다. 앱이나 요금제에 따라 추가하지 못할 수도 있습니다.
+원격 MCP 서버를 추가할 수 있는 앱이라면 연결할 수 있습니다. 앱이나 요금제에 따라 추가하지 못할 수도 있습니다.
 
 1. 앱 설정에서 위 표의 값으로 MCP 서버(커넥터)를 추가합니다. 메뉴 이름은 앱마다 다르므로, 잘 모르겠으면 그 AI에게 "이 앱에 MCP 서버를 추가하는 방법을 알려 줘"라고 물어보세요.
-2. [개발자 화면](https://gamseed.store/studio)의 「Claude との接続」(연결 관리)을 엽니다. Claude 이외의 앱도 여기에 표시됩니다.
+2. 플레이만 한다면 여기서 끝입니다. 만들어 공개하려면 [개발자 화면](https://gamseed.store/studio)의 「Claude との接続」(연결 관리)을 엽니다. Claude 이외의 앱도 여기에 표시됩니다.
 3. 앱의 이름과 제공자를 확인하고 「使えるようにする」(사용 허용)를 누릅니다. 누르기 전에는 도구를 사용할 수 없습니다. 모르는 앱이 있으면 연결을 취소하세요.
 
 3단계는 나를 사칭한 앱이 내 작품을 바꾸지 못하게 하기 위한 것입니다.
 
 ## 부탁하는 방법
+
+> Gamseed에서 3분 정도면 끝나는 퍼즐을 찾아 줘.
 
 > 30초면 끝나는 피하기 게임을 만들어서 Gamseed에 공개해 줘.
 
@@ -98,6 +105,7 @@ node skills/publish-game/scripts/check-game.mjs path/to/game
 
 | AI에게 부탁할 수 있는 일 | Gamseed 개발자 화면에서 하는 일 |
 |---|---|
+| 공개 중인 게임을 찾아 플레이하기 | 저장 데이터 남기기(브라우저에서 플레이) |
 | 작품을 만들고 게임을 올려 공개하기 | 공개 중인 작품의 빌드 교체하기(인증 앱의 6자리 코드 필요) |
 | 이미지와 소리가 있는 게임, Unity·Godot 웹 내보내기 올리기(셸과 Node를 쓸 수 있는 환경만) | 자동 검사에서 떨어진 이유 보기 |
 | 이미지와 트레일러 넣기 | 비공개 작품의 내용 고치기 |
