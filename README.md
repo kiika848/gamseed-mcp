@@ -9,7 +9,11 @@ Claude のほか、MCP（AI アプリに道具をつなぐ共通の仕組み）�
 
 ## すぐ遊ぶ
 
-登録もログインも要りません。Claude なら、[**Claude に追加**](https://claude.ai/customize/connectors?modal=add-custom-connector&connectorName=Gamseed%20Play&connectorUrl=https%3A%2F%2Fapi.gamseed.store%2Fmcp%2Fplay) を開いて「追加」を押し、新しい会話でこう頼みます。
+登録もログインも要りません。Claude なら、次の URL をコピーし、claude.ai にログインしたパソコンのブラウザの**アドレス欄に貼って**開きます。「追加」を押したら、新しい会話でこう頼みます。
+
+```
+https://claude.ai/customize/connectors?modal=add-custom-connector&connectorName=Gamseed%20Play&connectorUrl=https%3A%2F%2Fapi.gamseed.store%2Fmcp%2Fplay
+```
 
 > Gamseed で、短く遊べるゲームを探して。
 
@@ -62,12 +66,21 @@ claude plugin install gamseed@gamseed
 
 ### claude.ai
 
-名前と URL の入った追加画面が開きます。確かめて「追加」を押してください。
+次の URL をコピーし、claude.ai にログインしたパソコンのブラウザの**アドレス欄に貼って**開きます。名前と URL の入った追加画面が出るので、確かめて「追加」を押してください。リンクとして押すと、名前と URL が消えることがあります。
 
-- 遊ぶ：[Gamseed Play を追加](https://claude.ai/customize/connectors?modal=add-custom-connector&connectorName=Gamseed%20Play&connectorUrl=https%3A%2F%2Fapi.gamseed.store%2Fmcp%2Fplay)
-- 作って載せる：[Gamseed を追加](https://claude.ai/customize/connectors?modal=add-custom-connector&connectorName=Gamseed&connectorUrl=https%3A%2F%2Fapi.gamseed.store%2Fmcp)（追加したあと「接続」を押してログインします）
+遊ぶ：
 
-スマホでは開かないことがあるので、パソコンのブラウザで claude.ai にログインしてから開いてください。追加画面が開かないときや、名前と URL が空のときは、[コネクタの画面](https://claude.ai/customize/connectors)で「追加」→「カスタムコネクタを追加」を選び、上の表の名前と URL を入れます。
+```
+https://claude.ai/customize/connectors?modal=add-custom-connector&connectorName=Gamseed%20Play&connectorUrl=https%3A%2F%2Fapi.gamseed.store%2Fmcp%2Fplay
+```
+
+作って載せる（追加したあと「接続」を押してログインします）：
+
+```
+https://claude.ai/customize/connectors?modal=add-custom-connector&connectorName=Gamseed&connectorUrl=https%3A%2F%2Fapi.gamseed.store%2Fmcp
+```
+
+追加画面が開かないときや、名前と URL が空のときは、[コネクタの画面](https://claude.ai/customize/connectors)で「追加」→「カスタムコネクタを追加」を選び、上の表の名前と URL を入れます。
 
 Free プランで追加できるカスタムコネクタは1つです。スキルやひな形も使うときは、[プラグインのページ](https://claude.ai/customize/plugins)で、このリポジトリをマーケットプレイスとして追加します。
 

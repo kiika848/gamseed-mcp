@@ -9,7 +9,11 @@
 
 ## 马上开始玩
 
-无需注册或登录。在 Claude 中，打开[**添加到 Claude**](https://claude.ai/customize/connectors?modal=add-custom-connector&connectorName=Gamseed%20Play&connectorUrl=https%3A%2F%2Fapi.gamseed.store%2Fmcp%2Fplay)并点击“添加”，然后在新对话中发送：
+无需注册或登录。在 Claude 中，请复制以下 URL，**粘贴到**已登录 claude.ai 的电脑浏览器的**地址栏**中打开。点击“添加”后，在新对话中发送：
+
+```
+https://claude.ai/customize/connectors?modal=add-custom-connector&connectorName=Gamseed%20Play&connectorUrl=https%3A%2F%2Fapi.gamseed.store%2Fmcp%2Fplay
+```
 
 > 帮我在 Gamseed 上找一款能很快玩完的游戏。
 
@@ -62,12 +66,21 @@ claude plugin install gamseed@gamseed
 
 ### claude.ai
 
-以下链接会打开已填好名称和 URL 的添加页面。确认后点击“添加”。
+复制以下 URL，**粘贴到**已登录 claude.ai 的电脑浏览器的**地址栏**中打开。添加页面会自动填好名称和 URL，确认后点击“添加”。如果作为链接点击，名称和 URL 可能会丢失。
 
-- 游玩：[添加 Gamseed Play](https://claude.ai/customize/connectors?modal=add-custom-connector&connectorName=Gamseed%20Play&connectorUrl=https%3A%2F%2Fapi.gamseed.store%2Fmcp%2Fplay)
-- 制作并发布：[添加 Gamseed](https://claude.ai/customize/connectors?modal=add-custom-connector&connectorName=Gamseed&connectorUrl=https%3A%2F%2Fapi.gamseed.store%2Fmcp)（添加后点击“连接”并登录）
+游玩：
 
-在手机上可能无法打开，请先在电脑浏览器中登录 claude.ai 再打开。如果添加页面打不开，或者名称和 URL 是空的，请在[连接器页面](https://claude.ai/customize/connectors)选择“添加”→“添加自定义连接器”，并填写上表中的名称和 URL。
+```
+https://claude.ai/customize/connectors?modal=add-custom-connector&connectorName=Gamseed%20Play&connectorUrl=https%3A%2F%2Fapi.gamseed.store%2Fmcp%2Fplay
+```
+
+制作并发布（添加后点击“连接”并登录）：
+
+```
+https://claude.ai/customize/connectors?modal=add-custom-connector&connectorName=Gamseed&connectorUrl=https%3A%2F%2Fapi.gamseed.store%2Fmcp
+```
+
+如果添加页面打不开，或者名称和 URL 是空的，请在[连接器页面](https://claude.ai/customize/connectors)选择“添加”→“添加自定义连接器”，并填写上表中的名称和 URL。
 
 Free 套餐只能添加一个自定义连接器。如果还想使用技能和模板，请在[插件页面](https://claude.ai/customize/plugins)把本仓库添加为插件市场。
 

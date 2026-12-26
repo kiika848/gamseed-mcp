@@ -9,7 +9,11 @@ It works with Claude and with other LLM apps that support MCP, a common way to c
 
 ## Play now
 
-No account or login needed. In Claude, open [**Add to Claude**](https://claude.ai/customize/connectors?modal=add-custom-connector&connectorName=Gamseed%20Play&connectorUrl=https%3A%2F%2Fapi.gamseed.store%2Fmcp%2Fplay), press Add, then ask in a new chat:
+No account or login needed. In Claude, copy this URL and **paste it into the address bar** of a computer browser where you are signed in to claude.ai. Press Add, then ask in a new chat:
+
+```
+https://claude.ai/customize/connectors?modal=add-custom-connector&connectorName=Gamseed%20Play&connectorUrl=https%3A%2F%2Fapi.gamseed.store%2Fmcp%2Fplay
+```
 
 > Find me a short game on Gamseed.
 
@@ -62,12 +66,21 @@ Then reopen Claude Code. That is all you need to play. To make and publish, open
 
 ### claude.ai
 
-These links open the add screen with the name and URL filled in. Check them and press Add.
+Copy a URL below and **paste it into the address bar** of a computer browser where you are signed in to claude.ai. The add screen opens with the name and URL filled in. Check them and press Add. If you click it as a link, the name and URL can get lost.
 
-- Play: [add Gamseed Play](https://claude.ai/customize/connectors?modal=add-custom-connector&connectorName=Gamseed%20Play&connectorUrl=https%3A%2F%2Fapi.gamseed.store%2Fmcp%2Fplay)
-- Make and publish: [add Gamseed](https://claude.ai/customize/connectors?modal=add-custom-connector&connectorName=Gamseed&connectorUrl=https%3A%2F%2Fapi.gamseed.store%2Fmcp) (then press Connect and log in)
+Play:
 
-The links may not open on a phone, so sign in to claude.ai in a computer browser first. If the add screen does not open, or the name and URL are blank, go to [Connectors](https://claude.ai/customize/connectors), choose Add, then Add custom connector, and enter the name and URL from the table above.
+```
+https://claude.ai/customize/connectors?modal=add-custom-connector&connectorName=Gamseed%20Play&connectorUrl=https%3A%2F%2Fapi.gamseed.store%2Fmcp%2Fplay
+```
+
+Make and publish (then press Connect and log in):
+
+```
+https://claude.ai/customize/connectors?modal=add-custom-connector&connectorName=Gamseed&connectorUrl=https%3A%2F%2Fapi.gamseed.store%2Fmcp
+```
+
+If the add screen does not open, or the name and URL are blank, go to [Connectors](https://claude.ai/customize/connectors), choose Add, then Add custom connector, and enter the name and URL from the table above.
 
 The Free plan allows one custom connector. To use the skills and templates too, add this repository as a marketplace on the [plugins page](https://claude.ai/customize/plugins).
 

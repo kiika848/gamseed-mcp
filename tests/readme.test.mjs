@@ -12,7 +12,7 @@ const links = (s) => all(s, /\]\(([^)\s]+)\)/g);
 const shape = (s) => ({
   headings: all(s, /^(#+) /gm),
   // 貼り付け用の文は言語ごとに違ってよい。その下のコマンドは同じ
-  code: all(s, /```\n([\s\S]*?)```/g).map((c) => c.split('\n').map((l) => (/^(claude|node|\/plugin) |^$/.test(l) ? l : '（文）'))),
+  code: all(s, /```\n([\s\S]*?)```/g).map((c) => c.split('\n').map((l) => (/^(claude|node|\/plugin) |^https:|^$/.test(l) ? l : '（文）'))),
   inline: all(s.replace(/```[\s\S]*?```/g, ''), /`([^`\n]+)`/g),
   links: links(s).filter((l) => !/^(#|README)/.test(l)).sort(),
   rows: s.match(/^\|/gm).length,
@@ -42,8 +42,9 @@ test('接続先は .mcp.json と同じで、空いた古いアカウント名を
   // 遊ぶ・作るの両方が、1つのプラグインに入っている
   assert.deepEqual(Object.keys(servers).sort(), ['gamseed', 'gamseed-play']);
   for (const n of names) {
-    // Claude の入力済みの追加画面のリンクも、同じ接続先を指す
-    const added = links(read(n)).filter((l) => l.includes('add-custom-connector')).map((l) => new URL(l).searchParams.get('connectorUrl'));
+    // Claude の入力済みの追加画面も、同じ接続先を指す。押すと入力が消えることがあるので、リンクにはしない
+    assert.ok(!links(read(n)).some((l) => l.includes('add-custom-connector')), n);
+    const added = all(read(n), /^(https:\S+add-custom-connector\S+)$/gm).map((l) => new URL(l).searchParams.get('connectorUrl'));
     assert.deepEqual([...new Set(added)].sort(), Object.values(servers).map((s) => s.url).sort(), n);
     for (const [name, { url }] of Object.entries(servers)) assert.ok(read(n).includes(`\`${url}\``) && read(n).includes(`\`${name}\``), `${n} ${name}`);
   }
