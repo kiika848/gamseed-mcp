@@ -67,7 +67,7 @@ claude plugin install gamseed@gamseed
 - 플레이: [Gamseed Play 추가](https://claude.ai/customize/connectors?modal=add-custom-connector&connectorName=Gamseed%20Play&connectorUrl=https%3A%2F%2Fapi.gamseed.store%2Fmcp%2Fplay)
 - 만들어 공개: [Gamseed 추가](https://claude.ai/customize/connectors?modal=add-custom-connector&connectorName=Gamseed&connectorUrl=https%3A%2F%2Fapi.gamseed.store%2Fmcp)(추가한 뒤 연결을 눌러 로그인합니다)
 
-휴대폰에서는 열리지 않을 수 있으니, 컴퓨터 브라우저에서 claude.ai에 로그인한 뒤 여세요. 그래도 열리지 않으면 [커넥터 화면](https://claude.ai/customize/connectors)에서 추가 → 사용자 지정 커넥터 추가를 선택하고, 위 표의 이름과 URL을 입력하세요.
+휴대폰에서는 열리지 않을 수 있으니, 컴퓨터 브라우저에서 claude.ai에 로그인한 뒤 여세요. 추가 화면이 열리지 않거나 이름과 URL이 비어 있으면 [커넥터 화면](https://claude.ai/customize/connectors)에서 추가 → 사용자 지정 커넥터 추가를 선택하고, 위 표의 이름과 URL을 입력하세요.
 
 Free 요금제에서는 사용자 지정 커넥터를 하나만 추가할 수 있습니다. 스킬과 템플릿도 쓰려면 [플러그인 페이지](https://claude.ai/customize/plugins)에서 이 저장소를 마켓플레이스로 추가하세요.
 
