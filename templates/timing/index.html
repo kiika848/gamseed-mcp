@@ -1,0 +1,109 @@
+<!doctype html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>ぴたっと止めろ</title>
+<style>
+  html, body { margin: 0; height: 100%; background: #0f3d3e; color: #fff; font-family: system-ui, sans-serif; }
+  main { height: 100%; display: grid; place-content: center; justify-items: center; gap: 18px; text-align: center; padding: 16px; box-sizing: border-box; }
+  h1, p { margin: 0; }
+  #msg { min-height: 1.6em; font-size: 20px; font-weight: 700; }
+  #bar { position: relative; width: min(86vw, 520px); height: 56px; border-radius: 14px; background: #0a2a2b; overflow: hidden; }
+  #zone { position: absolute; top: 0; bottom: 0; background: #7bd88f; }
+  #needle { position: absolute; top: 0; bottom: 0; left: 0; width: 6px; margin-left: -3px; background: #fff; }
+  button { font: inherit; font-size: 22px; font-weight: 700; padding: 18px 56px; border: 0; border-radius: 999px; background: #ff9f1c; color: #0f3d3e; cursor: pointer; touch-action: manipulation; }
+</style>
+</head>
+<body>
+<main>
+  <h1 id="title"></h1>
+  <p id="score"></p>
+  <div id="bar"><div id="zone"></div><div id="needle"></div></div>
+  <p id="msg" role="status"></p>
+  <button id="go" disabled></button>
+</main>
+<!-- Gamseed の SDK。パスはこのまま使う。手元で直接開くと読めないが、セーブなしで遊べる -->
+<script src="/sdk/playfirst-bridge.js"></script>
+<script>
+(async () => {
+  // ▼ ここを変えると、別のゲームになる
+  const GAME = {
+    zone: 0.30,       // 緑の幅（はじめ。1 で全体）
+    zoneShrink: 0.90, // 成功するたびに、幅がこの倍になる
+    zoneMin: 0.06,    // いちばん狭い幅
+    speed: 0.75,      // 針の速さ（1秒に何往復の半分か）
+    speedUp: 1.07,    // 成功するたびに、速さがこの倍になる
+  };
+  const JA = { title: 'ぴたっと止めろ', how: '針が緑に入ったら止めよう', start: 'はじめる', stop: '止める', again: 'もう一度', ok: 'ぴたっ！', ng: 'おしい！', now: '連続', best: '最高' };
+  const EN = { title: 'Stop It Right There', how: 'Stop the needle inside the green zone', start: 'Start', stop: 'Stop', again: 'Again', ok: 'Nice!', ng: 'So close!', now: 'Streak', best: 'Best' };
+
+  const $ = (id) => document.getElementById(id);
+  let T = JA, best = 0, streak = 0, on = false, pos = 0, dir = 1, last = 0, zone = { x: 0.35, w: GAME.zone }, speed = GAME.speed;
+
+  const show = () => { $('score').textContent = `${T.now} ${streak} ／ ${T.best} ${best}`; };
+  function place() {
+    zone.x = Math.random() * (1 - zone.w);
+    $('zone').style.left = `${zone.x * 100}%`;
+    $('zone').style.width = `${zone.w * 100}%`;
+  }
+  function start() {
+    streak = 0; speed = GAME.speed; zone.w = GAME.zone; pos = 0; dir = 1; on = true;
+    place(); show();
+    $('msg').textContent = ''; $('go').textContent = T.stop;
+    last = performance.now();
+    requestAnimationFrame(tick);
+  }
+  function tick(now) {
+    if (!on) return;
+    pos += dir * speed * Math.min((now - last) / 1000, 0.05);
+    last = now;
+    if (pos >= 1) { pos = 1; dir = -1; }
+    if (pos <= 0) { pos = 0; dir = 1; }
+    $('needle').style.left = `${pos * 100}%`;
+    requestAnimationFrame(tick);
+  }
+  function stop() {
+    if (pos >= zone.x && pos <= zone.x + zone.w) {
+      streak++;
+      if (streak === 10) sdk?.track.checkpoint('ten');
+      zone.w = Math.max(GAME.zoneMin, zone.w * GAME.zoneShrink);
+      speed *= GAME.speedUp;
+      place(); show();
+      $('msg').textContent = T.ok;
+      return;
+    }
+    on = false;
+    if (streak > best) { best = streak; save(); }
+    show();
+    $('msg').textContent = T.ng;
+    $('go').textContent = T.again;
+  }
+  // 押した瞬間に止める（click は指を離したときなので、遅れて感じる）。キーボードの操作は click で受ける
+  let pressed = false;
+  $('go').addEventListener('pointerdown', () => { if (on) { pressed = true; stop(); } });
+  $('go').addEventListener('click', () => {
+    if (pressed) { pressed = false; return; }
+    if (on) stop(); else start();
+  });
+
+  // 起動したら、まず init() を呼ぶ。呼ばないと Gamseed の自動チェックに通らない
+  const sdk = window.Playfirst;
+  if (sdk) {
+    const session = await sdk.init();
+    const locale = session?.player?.locale;
+    if (locale && !locale.startsWith('ja')) T = EN;
+    try { best = (await sdk.save.read('best'))?.json().best ?? 0; } catch { /* 読めなくても遊べる */ }
+  }
+  async function save() {
+    try { await sdk?.save.write('best', { best }); } catch { /* 保存できなくても、ゲームは止めない */ }
+  }
+  document.title = $('title').textContent = T.title;
+  $('msg').textContent = T.how;
+  $('go').textContent = T.start;
+  $('go').disabled = false;
+  place(); show();
+})();
+</script>
+</body>
+</html>

@@ -5,15 +5,25 @@
 Ask Claude to make an HTML game and publish it on [Gamseed](https://gamseed.store).
 Gamseed is a place to share game ideas in playable form.
 
-This repository contains a Claude Code plugin (the MCP connection and a skill) and an example game.
+This repository contains a Claude Code plugin (the MCP connection and skills) and game templates you can remix.
 
-## Before you start
+## Your first game in 3 steps
 
-> **Gamseed is in invite-only beta.** Without an invite code you cannot create a studio or upload a game.
+1. **Get ready** (once): log in at https://gamseed.store/studio, set up two-factor authentication, and create your first game there. You need an authenticator app such as Google Authenticator. No invite code is needed. The studio pages are currently in Japanese only.
+2. **Connect Claude**: from [Claude Code](#connect-from-claude-code) or [claude.ai](#connect-from-claudeai).
+3. **Ask**:
 
-1. **Invite code**: apply at https://gamseed.store/beta.
-2. **Studio**: use your invite code to create one at https://gamseed.store/studio. The studio pages are currently in Japanese only.
-3. **Authenticator app**: studio actions require two-factor authentication with a 6-digit code.
+   > Make my first game for Gamseed.
+
+Claude lets you pick one of three [templates](templates), changes it to fit your idea, has you play it, and then publishes it. You can start making the game before step 1 is done.
+
+| Template | The game |
+|---|---|
+| [Dodge](templates/dodge/index.html) | Move with your finger and survive for 30 seconds |
+| [Timing](templates/timing/index.html) | Stop the moving needle inside the green zone |
+| [Puzzle](templates/puzzle/index.html) | Turn off every light; each tap also flips its neighbours |
+
+Each one is a single file, playable by tap alone, with saving and Japanese/English text built in. You can also play them by opening the file in a browser.
 
 ## Connect from Claude Code
 
@@ -35,6 +45,8 @@ You can also connect only the MCP server, without the plugin (run in a terminal)
 claude mcp add --transport http gamseed https://api.gamseed.store/mcp
 ```
 
+This does not include the skills, templates or pre-upload check.
+
 ## Connect from claude.ai
 
 1. In Settings, open Connectors and add a custom connector.
@@ -51,7 +63,15 @@ claude mcp add --transport http gamseed https://api.gamseed.store/mcp
 
 > Make "Tap Counter" private for now.
 
-To try it right away, ask Claude to upload the example in [examples/tap-counter](examples/tap-counter/index.html).
+To see only how the SDK is used, look at the small example in [examples/tap-counter](examples/tap-counter/index.html).
+
+## Pre-upload check
+
+Finds things that would fail the automated checks (a missing SDK tag, external files, wrong file names and so on) before you upload. Claude runs it for you, and you can run it yourself (Node 18 or later; it sends nothing). Its messages are in Japanese.
+
+```
+node skills/publish-game/scripts/check-game.mjs <game folder>
+```
 
 ## What it can and cannot do
 
@@ -71,7 +91,9 @@ Remove the connection under "Claude との接続" in the [studio pages](https://
 
 ## Getting help
 
-Open an [issue](https://github.com/kousindjango/gamseed-mcp/issues) in this repository. Do not post invite codes, tokens or email addresses.
+Common causes and fixes are in the [troubleshooting list](skills/publish-game/references/troubleshooting.md) (Japanese).
+
+If that does not help, open an [issue](https://github.com/kousindjango/gamseed-mcp/issues) in this repository. Do not post tokens, verification codes or email addresses.
 
 ## Terms and license
 
