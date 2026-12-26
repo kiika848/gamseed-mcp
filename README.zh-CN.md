@@ -67,6 +67,8 @@ claude plugin install gamseed@gamseed
 - 游玩：[添加 Gamseed Play](https://claude.ai/customize/connectors?modal=add-custom-connector&connectorName=Gamseed%20Play&connectorUrl=https%3A%2F%2Fapi.gamseed.store%2Fmcp%2Fplay)
 - 制作并发布：[添加 Gamseed](https://claude.ai/customize/connectors?modal=add-custom-connector&connectorName=Gamseed&connectorUrl=https%3A%2F%2Fapi.gamseed.store%2Fmcp)（添加后点击“连接”并登录）
 
+在手机上可能无法打开，请先在电脑浏览器中登录 claude.ai 再打开。如果仍然打不开，请在[连接器页面](https://claude.ai/customize/connectors)选择“添加”→“添加自定义连接器”，并填写上表中的名称和 URL。
+
 Free 套餐只能添加一个自定义连接器。如果还想使用技能和模板，请在[插件页面](https://claude.ai/customize/plugins)把本仓库添加为插件市场。
 
 ### 其他 LLM 应用

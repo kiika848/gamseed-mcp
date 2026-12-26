@@ -67,6 +67,8 @@ claude plugin install gamseed@gamseed
 - 遊ぶ：[Gamseed Play を追加](https://claude.ai/customize/connectors?modal=add-custom-connector&connectorName=Gamseed%20Play&connectorUrl=https%3A%2F%2Fapi.gamseed.store%2Fmcp%2Fplay)
 - 作って載せる：[Gamseed を追加](https://claude.ai/customize/connectors?modal=add-custom-connector&connectorName=Gamseed&connectorUrl=https%3A%2F%2Fapi.gamseed.store%2Fmcp)（追加したあと「接続」を押してログインします）
 
+スマホでは開かないことがあるので、パソコンのブラウザで claude.ai にログインしてから開いてください。それでも開かないときは、[コネクタの画面](https://claude.ai/customize/connectors)で「追加」→「カスタムコネクタを追加」を選び、上の表の名前と URL を入れます。
+
 Free プランで追加できるカスタムコネクタは1つです。スキルやひな形も使うときは、[プラグインのページ](https://claude.ai/customize/plugins)で、このリポジトリをマーケットプレイスとして追加します。
 
 ### そのほかの LLM アプリ
