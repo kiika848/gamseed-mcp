@@ -49,20 +49,22 @@ AI가 [설정 안내](https://gamseed.store/agent-setup/prompt.md)를 읽고 연
 https://gamseed.store/agent-setup/prompt.md 를 읽고 그 절차대로 진행해서 내 게임을 Gamseed에 올릴 수 있게 해 줘.
 ```
 
-직접 설정하려면 다음 값을 사용하세요. 어떤 앱이든 입력하는 값은 같습니다. 필요한 쪽만 추가해도 되고, 둘 다 추가해도 됩니다.
+직접 설정하려면 다음 값을 사용하세요. 어떤 앱이든 입력하는 값은 같습니다. 플레이와 공개 모두 이 연결 하나로 됩니다.
 
-| 항목 | 플레이 | 만들어 공개 |
-|---|---|---|
-| 이름 | `gamseed-play` | `gamseed` |
-| 종류 | 원격 MCP 서버(Streamable HTTP) | 원격 MCP 서버(Streamable HTTP) |
-| URL | `https://api.gamseed.store/mcp/play` | `https://api.gamseed.store/mcp` |
-| 인증 | 없음 | OAuth(브라우저에서 Gamseed에 로그인) |
+| 항목 | 값 |
+|---|---|
+| 이름 | `gamseed` |
+| 종류 | 원격 MCP 서버(Streamable HTTP) |
+| URL | `https://api.gamseed.store/mcp` |
+| 인증 | 플레이만 하면 필요 없음. 공개할 때는 OAuth(브라우저에서 Gamseed에 로그인) |
 
-`gamseed`를 연결하면 브라우저가 열립니다. Gamseed에 로그인하고, 인증 앱의 코드를 요구하면 입력한 뒤 「許可する」(허용)를 누릅니다. **직접 연결을 시작했을 때만 허용하세요.** 다른 사람이 보낸 링크로 이 화면이 열렸다면 닫아 주세요.
+이전의 `gamseed-play`(플레이 전용 연결)도 그대로 쓸 수 있습니다. `gamseed`를 추가했다면 지워도 됩니다.
+
+처음 공개할 때 로그인을 요구하며 브라우저가 열립니다. Gamseed에 로그인하고, 인증 앱의 코드를 요구하면 입력한 뒤 「許可する」(허용)를 누릅니다. **직접 연결을 시작했을 때만 허용하세요.** 다른 사람이 보낸 링크로 이 화면이 열렸다면 닫아 주세요.
 
 ### Claude Code
 
-아래 내용을 그대로 붙여 넣으면 Claude가 플러그인을 설치합니다. 플레이와 제작 연결, 스킬, 템플릿, 업로드 전 검사가 함께 설치됩니다.
+아래 내용을 그대로 붙여 넣으면 Claude가 플러그인을 설치합니다. `gamseed` 연결, 스킬, 템플릿, 업로드 전 검사가 함께 설치됩니다.
 
 ```
 다음 두 명령을 순서대로 실행해서 Gamseed 플러그인을 설치해 줘.
@@ -74,10 +76,9 @@ claude plugin install gamseed@gamseed
 
 ### claude.ai
 
-claude.ai에 로그인한 컴퓨터 브라우저에서 필요한 링크를 누르세요. 이름과 URL이 입력된 추가 화면이 나오면 확인하고 추가를 누르세요.
+claude.ai에 로그인한 컴퓨터 브라우저에서 [Gamseed 추가](https://gamseed.store/agent-setup/claude)를 누르세요. 이름과 URL이 입력된 추가 화면이 나오면 확인하고 추가를 누르세요.
 
-- 플레이: [Gamseed Play](https://gamseed.store/agent-setup/claude/play)
-- 만들어 공개(추가한 뒤 연결을 눌러 로그인합니다): [Gamseed](https://gamseed.store/agent-setup/claude/create)
+플레이만 한다면 이것으로 충분합니다. 게임을 공개해 달라고 하면 대화 안에 연결 버튼이 나오니, 눌러서 로그인하세요.
 
 이름과 URL이 비어 있으면 링크를 복사해 브라우저 주소창에 붙여 넣어 여세요. 그래도 안 되면 [커넥터 화면](https://claude.ai/customize/connectors)에서 추가 → 사용자 지정 커넥터 추가를 선택하고, 위 표의 이름과 URL을 입력하세요.
 
