@@ -125,8 +125,9 @@ node skills/publish-game/scripts/check-game.mjs path/to/game
 | Add images and a trailer | Edit the contents of a private game |
 | Fill in store text, the AI-use disclosure, the age rating and whether the game is playable by tap alone | Create a studio, or remove a connection |
 | Make a public game private, and publish again a game you made private (owners and admins only) | Enable apps other than Claude |
+| Delete a draft that has never been published (owners and admins only; this cannot be undone) | See the record of what the AI published, deleted and so on, under "最近の操作" (recent actions) |
 
-**Once a build is finalized, it goes public as soon as it passes the automated checks.** The AI is instructed to ask you before finalizing a build, making a game private or publishing it again, but a confirmation is not guaranteed. Games stopped by Gamseed's operators cannot be published again.
+**Once a build is finalized, it goes public as soon as it passes the automated checks.** The AI is instructed to ask you before finalizing a build, making a game private, publishing it again or deleting a draft, but a confirmation is not guaranteed. Games stopped by Gamseed's operators cannot be published again. Games that have ever been public cannot be deleted.
 
 ## Disconnect
 

@@ -19,6 +19,9 @@
 | スタジオがない | 開発者画面で、利用者が最初の作品を作ると一緒にできる（規約への同意が要るので、Claude からは作れない） |
 | `slug_taken` | 別の URL 用の名前を、利用者に2つほど提案する |
 | `daily_game_limit`・`daily_build_limit`・`daily_upload_limit` | 1日の上限。何度も試さず、時間をおく。作品の数の上限なら、今ある下書きを使えないか聞く |
+| 下書きを消しても `daily_game_limit` のまま | 消した下書きも、その日の数に入る。時間をおく |
+| `already_published`（`delete_game`） | 公開したことのある作品は消せない。下げたいなら `unpublish_game` で非公開にする |
+| `title_mismatch`（`delete_game`） | ID と作品名が合っていない。消していない。どの作品かを利用者に確かめ直す |
 | `new_creators_limit`・`new_creators_stopped` | 初めて投稿する人の受付の上限か停止。ゲームのファイルを残しておき、後日試す |
 | 画像・音・Unity・Godot を送れない | シェルと Node のある環境（Claude Code など）で送る |
 | `entry_missing` | `index.html` が届いていないか、24時間たって消えた。送り直す |
