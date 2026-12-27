@@ -49,22 +49,20 @@ AI が[手順書](https://gamseed.store/agent-setup/prompt.md)を読み、つな
 https://gamseed.store/agent-setup/prompt.md を読んで、その手順どおりに進めて、私のゲームを Gamseed に載せられるようにして。
 ```
 
-自分で設定するときは、次の値を使います。どのアプリでも、追加する値は同じです。遊ぶのも載せるのも、この1つでできます。
+自分で設定するときは、次の値を使います。どのアプリでも、追加する値は同じです。使うほうだけでも、両方でも追加できます。
 
-| 項目 | 値 |
-|---|---|
-| 名前 | `gamseed` |
-| 種類 | リモートの MCP サーバー（Streamable HTTP） |
-| URL | `https://api.gamseed.store/mcp` |
-| 認証 | 遊ぶだけなら不要。載せるときは OAuth（ブラウザで Gamseed にログイン） |
+| 項目 | 遊ぶ | 作って載せる |
+|---|---|---|
+| 名前 | `gamseed-play` | `gamseed` |
+| 種類 | リモートの MCP サーバー（Streamable HTTP） | リモートの MCP サーバー（Streamable HTTP） |
+| URL | `https://api.gamseed.store/mcp/play` | `https://api.gamseed.store/mcp` |
+| 認証 | なし | OAuth（ブラウザで Gamseed にログイン） |
 
-前の `gamseed-play`（遊ぶだけの接続）も、そのまま使えます。`gamseed` を足したら、消してかまいません。
-
-載せるときに初めてログインを求められ、ブラウザが開きます。Gamseed にログインし、認証アプリのコードを求められたら入れて、「許可する」を押します。**自分で接続を始めたときだけ許可してください。** 人から届いたリンクでこの画面が開いたときは、閉じてください。
+`gamseed` をつなぐと、ブラウザが開きます。Gamseed にログインし、認証アプリのコードを求められたら入れて、「許可する」を押します。**自分で接続を始めたときだけ許可してください。** 人から届いたリンクでこの画面が開いたときは、閉じてください。
 
 ### Claude Code
 
-次の文をそのまま貼ると、Claude がプラグインを入れます。`gamseed` の接続と、スキル・ひな形・投稿前チェックが一緒に入ります。
+次の文をそのまま貼ると、Claude がプラグインを入れます。遊ぶ・作るの両方の接続と、スキル・ひな形・投稿前チェックが一緒に入ります。
 
 ```
 次の2つを順に実行して、Gamseed のプラグインを入れて。
@@ -76,9 +74,10 @@ claude plugin install gamseed@gamseed
 
 ### claude.ai
 
-claude.ai にログインしたパソコンのブラウザで、[Gamseed を追加](https://gamseed.store/agent-setup/claude)を押します。名前と URL の入った追加画面が出るので、確かめて「追加」を押してください。
+claude.ai にログインしたパソコンのブラウザで、使うほうのリンクを押します。名前と URL の入った追加画面が出るので、確かめて「追加」を押してください。
 
-遊ぶだけなら、これで使えます。載せるよう頼むと会話の中に「接続」が出るので、押してログインします。
+- 遊ぶ：[Gamseed Play](https://gamseed.store/agent-setup/claude/play)
+- 作って載せる（追加したあと「接続」を押してログインします）：[Gamseed](https://gamseed.store/agent-setup/claude/create)
 
 名前と URL が空のときは、リンクをコピーして、ブラウザのアドレス欄に貼って開きます。それでも出ないときは、[コネクタの画面](https://claude.ai/customize/connectors)で「追加」→「カスタムコネクタを追加」を選び、上の表の名前と URL を入れます。
 

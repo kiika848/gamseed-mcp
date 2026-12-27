@@ -3,6 +3,10 @@
     "gamseed": {
       "type": "http",
       "url": "https://api.gamseed.store/mcp"
+    },
+    "gamseed-play": {
+      "type": "http",
+      "url": "https://api.gamseed.store/mcp/play"
     }
   }
 }
