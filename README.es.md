@@ -49,20 +49,22 @@ Pega esta línea y la IA te guiará desde la conexión.
 Lee https://gamseed.store/agent-setup/prompt.md y sigue sus instrucciones para que pueda crear y publicar un juego en Gamseed.
 ```
 
-Para configurarlo tú, usa estos valores. Los valores son los mismos en todas las aplicaciones. Añade el que necesites, o los dos.
+Para configurarlo tú, usa estos valores. Los valores son los mismos en todas las aplicaciones. Esta única conexión sirve para jugar y para publicar.
 
-| Campo | Jugar | Crear y publicar |
-|---|---|---|
-| Nombre | `gamseed-play` | `gamseed` |
-| Tipo | Servidor MCP remoto (Streamable HTTP) | Servidor MCP remoto (Streamable HTTP) |
-| URL | `https://api.gamseed.store/mcp/play` | `https://api.gamseed.store/mcp` |
-| Autenticación | Ninguna | OAuth (inicias sesión en Gamseed en el navegador) |
+| Campo | Valor |
+|---|---|
+| Nombre | `gamseed` |
+| Tipo | Servidor MCP remoto (Streamable HTTP) |
+| URL | `https://api.gamseed.store/mcp` |
+| Autenticación | Ninguna para jugar. OAuth para publicar (inicias sesión en Gamseed en el navegador) |
 
-Al conectar `gamseed` se abre el navegador. Inicia sesión en Gamseed, introduce el código de tu aplicación de autenticación si te lo pide y pulsa 「許可する」 (Permitir). **Permítelo solo si tú iniciaste la conexión.** Si esta página se abrió con un enlace que te envió otra persona, ciérrala.
+La conexión anterior `gamseed-play` (solo para jugar) sigue funcionando. Cuando añadas `gamseed`, puedes eliminarla.
+
+La primera vez que publiques se te pedirá iniciar sesión y se abrirá el navegador. Inicia sesión en Gamseed, introduce el código de tu aplicación de autenticación si te lo pide y pulsa 「許可する」 (Permitir). **Permítelo solo si tú iniciaste la conexión.** Si esta página se abrió con un enlace que te envió otra persona, ciérrala.
 
 ### Claude Code
 
-Pega esto tal cual y Claude instalará el plugin. Incluye las dos conexiones (jugar y crear), las skills, las plantillas y la comprobación previa.
+Pega esto tal cual y Claude instalará el plugin. Incluye la conexión `gamseed`, las skills, las plantillas y la comprobación previa.
 
 ```
 Ejecuta estos dos comandos en orden para instalar el plugin de Gamseed.
@@ -74,10 +76,9 @@ Después vuelve a abrir Claude Code. Para jugar no necesitas nada más. Para cre
 
 ### claude.ai
 
-En un navegador de ordenador con la sesión de claude.ai iniciada, pulsa el enlace que necesites. Se abre la pantalla para añadir con el nombre y la URL ya puestos. Compruébalos y pulsa Añadir.
+En un navegador de ordenador con la sesión de claude.ai iniciada, pulsa [Añadir Gamseed](https://gamseed.store/agent-setup/claude). Se abre la pantalla para añadir con el nombre y la URL ya puestos. Compruébalos y pulsa Añadir.
 
-- Jugar: [Gamseed Play](https://gamseed.store/agent-setup/claude/play)
-- Crear y publicar (después pulsa Conectar e inicia sesión): [Gamseed](https://gamseed.store/agent-setup/claude/create)
+Para jugar no necesitas nada más. Cuando pidas publicar, aparecerá un botón Conectar en el chat; púlsalo e inicia sesión.
 
 Si el nombre y la URL están vacíos, copia el enlace y pégalo en la barra de direcciones. Si tampoco funciona, ve a [Conectores](https://claude.ai/customize/connectors), elige Añadir y luego Añadir conector personalizado, e introduce el nombre y la URL de la tabla de arriba.
 
