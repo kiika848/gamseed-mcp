@@ -125,8 +125,9 @@ node skills/publish-game/scripts/check-game.mjs path/to/game
 | Añadir imágenes y un tráiler | Editar el contenido de un juego privado |
 | Rellenar los textos de la tienda, la declaración de uso de IA, la clasificación por edad y si se puede jugar solo con toques | Crear un estudio o eliminar una conexión |
 | Hacer privado un juego público y volver a publicar uno que hiciste privado (solo propietarios y administradores) | Habilitar aplicaciones que no son Claude |
+| Eliminar un borrador que nunca se ha publicado (solo propietarios y administradores; no se puede deshacer) | Ver el registro de lo que la IA ha publicado, eliminado, etc., en «最近の操作» (acciones recientes) |
 
-**Al confirmar una versión, se publica en cuanto pasa las comprobaciones automáticas.** La IA tiene instrucciones de preguntarte antes de confirmar una versión, hacer privado un juego o volver a publicarlo, pero no se garantiza que siempre lo haga. Los juegos detenidos por los operadores de Gamseed no se pueden volver a publicar.
+**Al confirmar una versión, se publica en cuanto pasa las comprobaciones automáticas.** La IA tiene instrucciones de preguntarte antes de confirmar una versión, hacer privado un juego, volver a publicarlo o eliminar un borrador, pero no se garantiza que siempre lo haga. Los juegos detenidos por los operadores de Gamseed no se pueden volver a publicar. Los juegos que alguna vez fueron públicos no se pueden eliminar.
 
 ## Desconectar
 
