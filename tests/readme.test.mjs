@@ -39,12 +39,13 @@ for (const n of names) {
 }
 test('接続先は .mcp.json と同じで、空いた古いアカウント名を案内しない（他人に取られると、別のリポジトリにつながる）', () => {
   const servers = JSON.parse(read('.mcp.json')).mcpServers;
-  // 遊ぶ・作るの両方が、1つのプラグインに入っている
-  assert.deepEqual(Object.keys(servers).sort(), ['gamseed', 'gamseed-play']);
+  // 接続は1つ。遊ぶ道具はログインなしで、作る道具だけログインを求める
+  assert.deepEqual(servers, { gamseed: { type: 'http', url: 'https://api.gamseed.store/mcp' } });
   for (const n of names) {
     // Claude の追加画面へは、Gamseed を経由するリンクで開く。claude.ai の入力済みの URL を会話の中から直接押すと、入力が消える
     assert.ok(!read(n).includes('add-custom-connector'), n);
-    for (const kind of ['play', 'create']) assert.ok(links(read(n)).includes(`https://gamseed.store/agent-setup/claude/${kind}`), `${n} ${kind}`);
+    assert.ok(links(read(n)).includes('https://gamseed.store/agent-setup/claude'), n);
+    assert.ok(!read(n).includes('/mcp/play'), n);
     for (const [name, { url }] of Object.entries(servers)) assert.ok(read(n).includes(`\`${url}\``) && read(n).includes(`\`${name}\``), `${n} ${name}`);
   }
   // 貼る1行は、遊ぶ・作るの2つ。URL のあとに空白がないと、続く文字まで URL として開かれることがある

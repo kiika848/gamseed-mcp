@@ -49,20 +49,22 @@ AI 会阅读[设置说明](https://gamseed.store/agent-setup/prompt.md)，并从
 请阅读 https://gamseed.store/agent-setup/prompt.md 并按照其中的步骤操作，让我可以在 Gamseed 上制作并发布游戏。
 ```
 
-如果想自己设置，请使用以下值。在任何应用中，填写的值都相同。可以只添加需要的一个，也可以两个都添加。
+如果想自己设置，请使用以下值。在任何应用中，填写的值都相同。游玩和发布都只需要这一个连接。
 
-| 项目 | 游玩 | 制作并发布 |
-|---|---|---|
-| 名称 | `gamseed-play` | `gamseed` |
-| 类型 | 远程 MCP 服务器（Streamable HTTP） | 远程 MCP 服务器（Streamable HTTP） |
-| URL | `https://api.gamseed.store/mcp/play` | `https://api.gamseed.store/mcp` |
-| 认证 | 无 | OAuth（在浏览器中登录 Gamseed） |
+| 项目 | 值 |
+|---|---|
+| 名称 | `gamseed` |
+| 类型 | 远程 MCP 服务器（Streamable HTTP） |
+| URL | `https://api.gamseed.store/mcp` |
+| 认证 | 仅游玩时不需要。发布时使用 OAuth（在浏览器中登录 Gamseed） |
 
-连接 `gamseed` 时会打开浏览器。登录 Gamseed；如果要求输入验证器应用的验证码，请输入，然后点击「許可する」（允许）。**只有在你自己发起连接时才点击允许。** 如果是别人发来的链接打开了这个页面，请直接关闭。
+以前的 `gamseed-play`（仅供游玩的连接）仍可继续使用。添加 `gamseed` 后可以将其删除。
+
+第一次发布时会要求登录，并打开浏览器。登录 Gamseed；如果要求输入验证器应用的验证码，请输入，然后点击「許可する」（允许）。**只有在你自己发起连接时才点击允许。** 如果是别人发来的链接打开了这个页面，请直接关闭。
 
 ### Claude Code
 
-直接粘贴下面的内容，Claude 就会安装插件。游玩和制作两个连接，以及技能、模板和上传前检查会一并安装。
+直接粘贴下面的内容，Claude 就会安装插件。`gamseed` 连接，以及技能、模板和上传前检查会一并安装。
 
 ```
 请依次执行下面两条命令，安装 Gamseed 插件。
@@ -74,10 +76,9 @@ claude plugin install gamseed@gamseed
 
 ### claude.ai
 
-在已登录 claude.ai 的电脑浏览器中，点击你需要的链接。添加页面会自动填好名称和 URL，确认后点击“添加”。
+在已登录 claude.ai 的电脑浏览器中，点击[添加 Gamseed](https://gamseed.store/agent-setup/claude)。添加页面会自动填好名称和 URL，确认后点击“添加”。
 
-- 游玩：[Gamseed Play](https://gamseed.store/agent-setup/claude/play)
-- 制作并发布（添加后点击“连接”并登录）：[Gamseed](https://gamseed.store/agent-setup/claude/create)
+如果只是游玩，这样就可以了。请 AI 发布游戏时，对话中会出现“连接”按钮，点击并登录即可。
 
 如果名称和 URL 是空的，请复制链接并粘贴到浏览器的地址栏中打开。如果仍然不行，请在[连接器页面](https://claude.ai/customize/connectors)选择“添加”→“添加自定义连接器”，并填写上表中的名称和 URL。
 

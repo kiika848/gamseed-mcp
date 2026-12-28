@@ -5,7 +5,7 @@ description: Use when the user wants to play a Gamseed game, find a game to play
 
 # Gamseed のゲームを探して遊ぶ
 
-`gamseed-play` の道具（`find_games`・`play_game`）を使う。**登録もログインも要らない。** 返事は利用者の言葉に合わせる。
+`gamseed` の道具（`find_games`・`play_game`）を使う。**登録もログインも要らない。** 返事は利用者の言葉に合わせる。
 
 1. 遊びたいものが決まっていれば聞かずに進む。決まっていなければ、どんな気分かを1つだけ聞く。「おまかせ」なら聞かない。
 2. `find_games` で探し、合うものを3本まで、1行ずつ紹介する。見つからなければ、言葉を短くするか条件を外して、もう一度だけ探す。
@@ -16,8 +16,8 @@ description: Use when the user wants to play a Gamseed game, find a game to play
 
 ## 道具が使えないとき
 
-- Claude Code：`/mcp` で `gamseed-play` の状態を見てもらう。
-- claude.ai・デスクトップ：プラグインのページの「コネクタ」で `gamseed-play` を追加してもらう。
+- Claude Code：`/mcp` で `gamseed` の状態を見てもらう。遊ぶだけなら、ログインは要らない。
+- claude.ai・デスクトップ：プラグインのページの「コネクタ」で `gamseed` を追加してもらう。
 - どちらもだめなら、https://gamseed.store を開けば、ブラウザでそのまま遊べる。
 
 「自分でも作ってみたい」と言われたら、`first-game` スキルに進む。
