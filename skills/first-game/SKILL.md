@@ -48,7 +48,7 @@ description: Use when someone wants to make their first game for Gamseed, has no
 
 ## 5. 公開を見届ける
 
-`get_game` で `status` が `live` になるのを確かめる（ふつうは数分）。それまでは「確認中です」と伝える。`live` になったら、作品の URL を渡し、`gamseed-play` の `play_game` が使えれば、会話の中でも開く。続けて、次にできることを1つだけ伝える（例：「次は、敵の種類を増やしますか？」）。
+`get_game` で `status` が `live` になるのを確かめる（ふつうは数分）。それまでは「確認中です」と伝える。`live` になったら、作品の URL を渡し、`play_game` が使えれば、会話の中でも開く。続けて、次にできることを1つだけ伝える（例：「次は、敵の種類を増やしますか？」）。
 
 止まったら `../publish-game/references/troubleshooting.md` を見る。
 
@@ -56,7 +56,7 @@ description: Use when someone wants to make their first game for Gamseed, has no
 
 1. https://gamseed.store/studio を開き、ログインする。
 2. 同じ画面で利用規約に同意し、最初の作品を作る。スタジオも一緒にできる。参加コードは要らない。
-3. AI アプリとつなぐ。Claude Code は `/mcp` で `gamseed` を選ぶ。claude.ai はプラグインのページか設定の「コネクタ」で、`gamseed` の「接続」を押す。
+3. AI アプリとつなぐ。Claude Code は `/mcp` で `gamseed` を選ぶ。claude.ai はプラグインのページか設定の「コネクタ」で、`gamseed` を追加し、作る道具（`list_studios`）を呼んで会話の中に出る「接続」を押す。出なければ、コネクタの画面で「接続」を押す。
 
 認証アプリ（Google Authenticator など）の登録は、最初の作品が公開されたあとに、開発者画面で求められる。先に登録を求めない。
 
